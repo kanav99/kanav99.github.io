@@ -31,6 +31,14 @@ export default [
 				venue: "IEEE S&P",
 				year: "2021",
 				note: "cute trick and uses DPFs"
+			},
+			{
+				title: "Separating the Discrete Logarithm and Computational Diffie–Hellman Assumptions",
+				url: "https://eprint.iacr.org/2026/3098",
+				authors: "Claudio Orlandi",
+				venue: "eprint",
+				year: "2026",
+				note: "a super simple construction of a group where CDH is easy but DL is hard."
 			}
 		]
 	},
