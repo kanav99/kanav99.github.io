@@ -10,6 +10,7 @@
 		
 		
 		
+		
 		<style>/* This is an arbitrary CSS string added to the bundle */
 /* Defaults */
 :root {
@@ -331,6 +332,30 @@ img[alt=meimg] {
 .paper-note {
 	font-size: 0.875em;
 	font-style: italic;
+}
+.message-box {
+	--message-accent: var(--text-color-link);
+
+	margin-block: 1.5rem;
+	padding: 0.875rem 1.125rem;
+	border: 1px solid color-mix(in srgb, var(--message-accent) 18%, var(--background-color));
+	border-inline-start: 3px solid color-mix(in srgb, var(--message-accent) 65%, var(--background-color));
+	border-radius: 0.5rem;
+	background-color: color-mix(in srgb, var(--message-accent) 5%, var(--background-color));
+	font-size: 0.9375rem;
+}
+
+.message-box > strong {
+	display: block;
+	color: var(--message-accent);
+}
+
+.message-box > p {
+	margin: 0.375rem 0 0;
+}
+
+.message-box ol {
+	margin-top: 0;
 }</style>
 		
 	</head>
@@ -351,27 +376,7 @@ img[alt=meimg] {
 
 		<main id="main">
 			<heading-anchors>
-				<!-- Delete this block, which will also remove the component CSS from the bundle -->
-<!--
-<style>/* Message Box */
-.message-box {
-	--color-message-box: #ffc;
-
-	display: block;
-	background-color: var(--color-message-box);
-	color: var(--color-gray-90);
-	padding: 1em 0.625em; /* 16px 10px /16 */
-}
-.message-box ol {
-	margin-top: 0;
-}
-
-@media (prefers-color-scheme: dark) {
-	.message-box {
-		--color-message-box: #082840;
-	}
-}
-</style>
+				<!--
 <div class="message-box">
 	<ol>
 		<li>Edit <code>_data/metadata.js</code> with your blog’s information.</li>
@@ -400,7 +405,7 @@ img[alt=meimg] {
 			</heading-anchors>
 		</main>
 
-		<!-- This page `/tags/hello-world/` was built on 2026-11-23T17:20:32.306Z -->
+		<!-- This page `/tags/hello-world/` was built on 2026-12-10T15:52:44.435Z -->
 		<script type="module" src="/dist/cC8wS6ZjFU.js"></script>
 	</body>
 </html>

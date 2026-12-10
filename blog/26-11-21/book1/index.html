@@ -10,6 +10,7 @@
 		
 		
 		
+		
 		<style>/* This is an arbitrary CSS string added to the bundle */
 /* Defaults */
 :root {
@@ -332,6 +333,30 @@ img[alt=meimg] {
 	font-size: 0.875em;
 	font-style: italic;
 }
+.message-box {
+	--message-accent: var(--text-color-link);
+
+	margin-block: 1.5rem;
+	padding: 0.875rem 1.125rem;
+	border: 1px solid color-mix(in srgb, var(--message-accent) 18%, var(--background-color));
+	border-inline-start: 3px solid color-mix(in srgb, var(--message-accent) 65%, var(--background-color));
+	border-radius: 0.5rem;
+	background-color: color-mix(in srgb, var(--message-accent) 5%, var(--background-color));
+	font-size: 0.9375rem;
+}
+
+.message-box > strong {
+	display: block;
+	color: var(--message-accent);
+}
+
+.message-box > p {
+	margin: 0.375rem 0 0;
+}
+
+.message-box ol {
+	margin-top: 0;
+}
 /**
  * okaidia theme for JavaScript, CSS and HTML
  * Loosely based on Monokai textmate theme by http://www.monokai.nl/
@@ -549,7 +574,7 @@ pre[class*="language-diff-"] {
 			</heading-anchors>
 		</main>
 
-		<!-- This page `/blog/26-11-21/book1/` was built on 2026-11-23T17:20:32.305Z -->
+		<!-- This page `/blog/26-11-21/book1/` was built on 2026-12-10T15:52:44.433Z -->
 		<script type="module" src="/dist/cC8wS6ZjFU.js"></script>
 	</body>
 </html>
