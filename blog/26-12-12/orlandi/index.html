@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="google-site-verification" content="37QN2G4dhBlWX_eohFNwgnw7arvAC7rNzlPV56X6jqc">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>CDH and DLog are no longer straight-up homies</title>
+		<meta name="description" content="anti- random oracle model propaganda">
+		<link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="Kanav&#39;s Blog">
+		
+		
+		
+		
+		<style>/* This is an arbitrary CSS string added to the bundle */
+/* Defaults */
+:root {
+	--font-family: -apple-system, system-ui, sans-serif;
+	--font-family-monospace: Consolas, Menlo, Monaco, Andale Mono WT, Andale Mono, Lucida Console, Lucida Sans Typewriter, DejaVu Sans Mono, Bitstream Vera Sans Mono, Liberation Mono, Nimbus Mono L, Courier New, Courier, monospace;
+}
+
+/* Theme colors */
+:root {
+	--color-gray-20: #e0e0e0;
+	--color-gray-50: #C0C0C0;
+	--color-gray-90: #333;
+
+	--background-color: #fff;
+
+	--text-color: var(--color-gray-90);
+	--text-color-link: #082840;
+	--text-color-link-active: #082840; /* #5f2b48 */
+	--text-color-link-visited: #082840; /* #17050F */
+
+	--syntax-tab-size: 2;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--color-gray-20: #e0e0e0;
+		--color-gray-50: #C0C0C0;
+		--color-gray-90: #dad8d8;
+
+		/* --text-color is assigned to --color-gray-_ above */
+		--text-color-link: #1493fb;
+		--text-color-link-active: #1493fb; /* #6969f7 */
+		--text-color-link-visited: #1493fb; /* #a6a6f8 */
+
+		--background-color: #15202b;
+	}
+}
+
+
+/* Global stylesheet */
+* {
+	box-sizing: border-box;
+}
+
+@view-transition {
+	navigation: auto;
+}
+
+html,
+body {
+	padding: 0;
+	margin: 0 auto;
+	font-family: var(--font-family);
+	color: var(--text-color);
+	background-color: var(--background-color);
+}
+html {
+	overflow-y: scroll;
+}
+body {
+	max-width: 50em;
+}
+
+/* https://www.a11yproject.com/posts/how-to-hide-content/ */
+.visually-hidden:not(:focus):not(:active) {
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	height: 1px;
+	overflow: hidden;
+	position: absolute;
+	white-space: nowrap;
+	width: 1px;
+}
+
+/* Fluid images via https://www.zachleat.com/web/fluid-images/ */
+img{
+  max-width: 100%;
+}
+img[width][height] {
+  height: auto;
+}
+img[src$=".svg"] {
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+video,
+iframe {
+	width: 100%;
+	height: auto;
+}
+iframe {
+	aspect-ratio: 16/9;
+}
+
+p:last-child {
+	margin-bottom: 0;
+}
+p {
+	line-height: 1.5;
+}
+
+.quote {
+	margin: 1.25rem 0;
+	padding: 0.5rem 1rem;
+	border-inline-start: 3px solid var(--color-gray-50);
+}
+
+.quote > :first-child {
+	margin-block-start: 0;
+}
+
+.quote > :last-child {
+	margin-block-end: 0;
+}
+
+li {
+	line-height: 1.5;
+}
+
+a[href] {
+	color: var(--text-color-link);
+}
+a[href]:visited {
+	color: var(--text-color-link-visited);
+}
+a[href]:hover,
+a[href]:active {
+	color: var(--text-color-link-active);
+}
+
+main,
+footer {
+	padding: 1rem;
+}
+main :first-child {
+	margin-top: 0;
+}
+
+header {
+	border-bottom: 1px dashed var(--color-gray-20);
+}
+
+#skip-link {
+	text-decoration: none;
+	background: var(--background-color);
+	color: var(--text-color);
+	padding: 0.5rem 1rem;
+	border: 1px solid var(--color-gray-90);
+	border-radius: 2px;
+}
+
+/* Prevent visually-hidden skip link fom pushing content around when focused */
+#skip-link.visually-hidden:focus {
+	position: absolute;
+	top: 1rem;
+	left: 1rem;
+	/* Ensure it is positioned on top of everything else when it is shown */
+	z-index: 999;
+}
+
+.links-nextprev {
+	display: flex;
+	justify-content: space-between;
+	gap: .5em 1em;
+	list-style: "";
+	border-top: 1px dashed var(--color-gray-20);
+	padding: 1em 0;
+}
+.links-nextprev > * {
+	flex-grow: 1;
+}
+.links-nextprev-next {
+	text-align: right;
+}
+
+table {
+	margin: 1em 0;
+}
+table td,
+table th {
+	padding-right: 1em;
+}
+
+pre,
+code {
+	font-family: var(--font-family-monospace);
+}
+pre:not([class*="language-"]) {
+	margin: .5em 0;
+	line-height: 1.375; /* 22px /16 */
+	-moz-tab-size: var(--syntax-tab-size);
+	-o-tab-size: var(--syntax-tab-size);
+	tab-size: var(--syntax-tab-size);
+	-webkit-hyphens: none;
+	-ms-hyphens: none;
+	hyphens: none;
+	direction: ltr;
+	text-align: left;
+	white-space: pre;
+	word-spacing: normal;
+	word-break: normal;
+	overflow-x: auto;
+}
+code {
+	word-break: break-all;
+}
+
+/* Header */
+header {
+	display: flex;
+	gap: 1em;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	padding: 1em;
+}
+.home-link {
+	flex-grow: 1;
+	font-size: 1em; /* 16px /16 */
+	font-weight: 700;
+}
+.home-link:link:not(:hover) {
+	text-decoration: none;
+}
+
+/* Nav */
+.nav {
+	display: flex;
+	gap: .5em 1em;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+.nav-item {
+	display: inline-block;
+}
+.nav-item a[href]:not(:hover) {
+	text-decoration: none;
+}
+.nav a[href][aria-current="page"] {
+	text-decoration: underline;
+}
+
+/* Posts list */
+.postlist {
+	counter-reset: start-from var(--postlist-index);
+	list-style: none;
+	padding: 0;
+	padding-left: 1.5rem;
+}
+.postlist-item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	counter-increment: start-from -1;
+	margin-bottom: 1em;
+}
+.postlist-item:before {
+	display: inline-block;
+	pointer-events: none;
+	content: "" counter(start-from, decimal-leading-zero) ". ";
+	line-height: 100%;
+	text-align: right;
+	margin-left: -1.5rem;
+}
+.postlist-date,
+.postlist-item:before {
+	font-size: 0.8125em; /* 13px /16 */
+	color: var(--color-gray-90);
+}
+.postlist-date {
+	word-spacing: -0.5px;
+}
+.postlist-link {
+	font-size: 1.1875em; /* 19px /16 */
+	font-weight: 700;
+	flex-basis: calc(100% - 1.5rem);
+	padding-left: .25em;
+	padding-right: .5em;
+	text-underline-position: from-font;
+	text-underline-offset: 0;
+	text-decoration-thickness: 1px;
+}
+.postlist-item-active .postlist-link {
+	font-weight: bold;
+}
+
+/* Tags */
+.post-tag {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	text-transform: capitalize;
+	font-style: italic;
+}
+.postlist-item > .post-tag {
+	align-self: center;
+}
+
+/* Tags list */
+.post-metadata {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: .5em;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+.post-metadata time {
+	margin-right: 1em;
+}
+
+img[alt=meimg] {
+	float: right;
+	width: 30%;
+	margin: 0 0 1em 1em;
+}
+
+/* Papers list */
+.papers-list {
+	list-style: none;
+	padding: 0;
+}
+.papers-list > li {
+	margin-bottom: 1em;
+}
+.paper-authors,
+.paper-venue {
+	font-size: 0.875em; /* 14px /16 */
+	color: var(--color-gray-90);
+}
+.paper-note {
+	font-size: 0.875em;
+	font-style: italic;
+}
+.message-box {
+	--message-accent: var(--text-color-link);
+
+	margin-block: 1.5rem;
+	padding: 0.875rem 1.125rem;
+	border: 1px solid color-mix(in srgb, var(--message-accent) 18%, var(--background-color));
+	border-inline-start: 3px solid color-mix(in srgb, var(--message-accent) 65%, var(--background-color));
+	border-radius: 0.5rem;
+	background-color: color-mix(in srgb, var(--message-accent) 5%, var(--background-color));
+	font-size: 0.9375rem;
+}
+
+.message-box > strong {
+	display: block;
+	color: var(--message-accent);
+}
+
+.message-box > p {
+	margin: 0.375rem 0 0;
+}
+
+.message-box ol {
+	margin-top: 0;
+}
+
+.assumption-box {
+	font-size: inherit;
+}
+
+.assumption-box > .katex-block {
+	margin-block-start: 0.875rem;
+	overflow-x: auto;
+}
+
+.assumption-box > :first-child {
+	margin-block-start: 0;
+}
+
+.assumption-box > .katex-block > .katex {
+	display: block;
+	min-width: 100%;
+	width: max-content;
+}
+/**
+ * okaidia theme for JavaScript, CSS and HTML
+ * Loosely based on Monokai textmate theme by http://www.monokai.nl/
+ * @author ocodia
+ */
+
+code[class*="language-"],
+pre[class*="language-"] {
+	color: #f8f8f2;
+	background: none;
+	text-shadow: 0 1px rgba(0, 0, 0, 0.3);
+	font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+	font-size: 1em;
+	text-align: left;
+	white-space: pre;
+	word-spacing: normal;
+	word-break: normal;
+	word-wrap: normal;
+	line-height: 1.5;
+
+	-moz-tab-size: 4;
+	-o-tab-size: 4;
+	tab-size: 4;
+
+	-webkit-hyphens: none;
+	-moz-hyphens: none;
+	-ms-hyphens: none;
+	hyphens: none;
+}
+
+/* Code blocks */
+pre[class*="language-"] {
+	padding: 1em;
+	margin: .5em 0;
+	overflow: auto;
+	border-radius: 0.3em;
+}
+
+:not(pre) > code[class*="language-"],
+pre[class*="language-"] {
+	background: #272822;
+}
+
+/* Inline code */
+:not(pre) > code[class*="language-"] {
+	padding: .1em;
+	border-radius: .3em;
+	white-space: normal;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+	color: #8292a2;
+}
+
+.token.punctuation {
+	color: #f8f8f2;
+}
+
+.token.namespace {
+	opacity: .7;
+}
+
+.token.property,
+.token.tag,
+.token.constant,
+.token.symbol,
+.token.deleted {
+	color: #f92672;
+}
+
+.token.boolean,
+.token.number {
+	color: #ae81ff;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+	color: #a6e22e;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string,
+.token.variable {
+	color: #f8f8f2;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.function,
+.token.class-name {
+	color: #e6db74;
+}
+
+.token.keyword {
+	color: #66d9ef;
+}
+
+.token.regex,
+.token.important {
+	color: #fd971f;
+}
+
+.token.important,
+.token.bold {
+	font-weight: bold;
+}
+.token.italic {
+	font-style: italic;
+}
+
+.token.entity {
+	cursor: help;
+}
+/*
+ * New diff- syntax
+ */
+
+pre[class*="language-diff-"] {
+	--eleventy-code-padding: 1.25em;
+	padding-left: var(--eleventy-code-padding);
+	padding-right: var(--eleventy-code-padding);
+}
+.token.deleted {
+	background-color: hsl(0, 51%, 37%);
+	color: inherit;
+}
+.token.inserted {
+	background-color: hsl(126, 31%, 39%);
+	color: inherit;
+}
+
+/* Make the + and - characters unselectable for copy/paste */
+.token.prefix.unchanged,
+.token.prefix.inserted,
+.token.prefix.deleted {
+	-webkit-user-select: none;
+	user-select: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding-top: 2px;
+	padding-bottom: 2px;
+}
+.token.prefix.inserted,
+.token.prefix.deleted {
+	width: var(--eleventy-code-padding);
+	background-color: rgba(0,0,0,.2);
+}
+
+/* Optional: full-width background color */
+.token.inserted:not(.prefix),
+.token.deleted:not(.prefix) {
+	display: block;
+	margin-left: calc(-1 * var(--eleventy-code-padding));
+	margin-right: calc(-1 * var(--eleventy-code-padding));
+	text-decoration: none; /* override del, ins, mark defaults */
+	color: inherit; /* override del, ins, mark defaults */
+}</style>
+		
+	</head>
+	<body>
+		<a href="#main" id="skip-link" class="visually-hidden">Skip to main content</a>
+
+		<header>
+			<a href="/" class="home-link">Kanav&#39;s Blog</a>
+			<nav>
+				<h2 class="visually-hidden" id="top-level-navigation-menu">Top level navigation menu</h2>
+				<ul class="nav">
+					<li class="nav-item"><a href="/">Home</a></li>
+					<li class="nav-item"><a href="/blog/">Blog</a></li>
+					<li class="nav-item"><a href="/feed/feed.xml">Feed</a></li>
+				</ul>
+			</nav>
+		</header>
+
+		<main id="main">
+			<heading-anchors>
+				
+
+
+<h1 id="cdh-and-dlog-are-no-longer-straight-up-homies">CDH and DLog are no longer straight-up homies</h1>
+
+<ul class="post-metadata">
+	<li><time datetime="2026-12-12">12 December 2026</time></li>
+</ul>
+
+<p>Relax, Diffie-Hellman is not broken (yet); or at least we can pretend that it is not broken.</p>
+<p>I don't know if this blog post needs to exist. The paper I am talking about here is already tiny and very accessible. It was such an enjoyable read that it made it to my very prestigious list of <a href="/papers">papers I loved</a> (not accepting nominations). The author already does an amazing job at making the ideas clear. Maybe, this blog post is helpful to the set of people satisfying: (1) interested in cryptography, (2) know me, and (3) don't know Claudio Orlandi. Probably an empty set. But I have not written a full mathematical proof in a while (I blame AI), so this is a good exercise for me.</p>
+<p>Okay enough yapping, let's talk about the paper: <a href="https://eprint.iacr.org/2026/3098">Separating the Discrete Logarithm and Computational Diffie–Hellman Assumptions</a> by Claudio Orlandi.</p>
+<p><strong>TLDR</strong>: It is well known that DDH implies CDH implies DLog. We also know of groups where CDH holds but DDH doesn't. This paper constructs a group for which DLog holds but not CDH.</p>
+<h2 id="preliminaries">Preliminaries</h2>
+<p>I am going to assume basic knowledge of group theory; the first couple of chapters of <a href="https://webapps.math.uci.edu/~ndonalds/math120a/notes.pdf">this book</a> are a great resource for a quick refresher. We use additive notation of groups.</p>
+<p>Throughout, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span> is the security parameter, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> is chosen so that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>p</mi><mo>=</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\log_2 p = \Theta(\lambda)</annotation></semantics></math></span>.</p>
+<p>We now describe the Computational Diffie-Hellman (CDH), Decisional Diffie-Hellman (DDH), and Discrete Log (DLog) assumptions.</p>
+<div class="message-box assumption-box">
+<p><strong>Assumption 1 (CDH)</strong> A group <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mo stretchy="false">⟨</mo><mi>G</mi><mo stretchy="false">⟩</mo></mrow><annotation encoding="application/x-tex">H = \langle G\rangle</annotation></semantics></math></span> of order <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> is said to satisfy the <em>computational Diffie-Hellman</em> assumption if for all PPT <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span>:</p>
+<p class="katex-block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mrow><mo fence="true">[</mo><mi>A</mi><mo stretchy="false">(</mo><mi>G</mi><mo separator="true">,</mo><mi>x</mi><mi>G</mi><mo separator="true">,</mo><mi>y</mi><mi>G</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mi>y</mi><mo stretchy="false">)</mo><mi>G</mi><mtext>  </mtext><mo>:</mo><mtext>  </mtext><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo>←</mo><msub><mi>Z</mi><mi>p</mi></msub><mo fence="true">]</mo></mrow><mo>=</mo><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Pr\left[A(G, xG, yG) = (xy)G \;:\; x, y \gets Z_p\right]
+= \mathrm{negl}(\lambda)
+</annotation></semantics></math></span></p>
+</div>
+<p>In short, CDH says that given <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">xG</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">yG</annotation></semantics></math></span>, you cannot compute <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>y</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">xyG</annotation></semantics></math></span>.</p>
+<div class="message-box assumption-box">
+<p><strong>Assumption 2 (DDH)</strong> A group <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mo stretchy="false">⟨</mo><mi>G</mi><mo stretchy="false">⟩</mo></mrow><annotation encoding="application/x-tex">H = \langle G\rangle</annotation></semantics></math></span> of order <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> is said to satisfy the <em>decisional Diffie-Hellman</em> assumption if for all PPT <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span>:</p>
+<p class="katex-block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mrow><mo fence="true">[</mo><mi>A</mi><mo stretchy="false">(</mo><mi>G</mi><mo separator="true">,</mo><mi>x</mi><mi>G</mi><mo separator="true">,</mo><mi>y</mi><mi>G</mi><mo separator="true">,</mo><mi>Z</mi><mo stretchy="false">)</mo><mo>=</mo><mi>b</mi><mtext>  </mtext><mo>:</mo><mtext>  </mtext><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo>←</mo><msub><mi>Z</mi><mi>p</mi></msub><mo separator="true">,</mo><mtext> </mtext><mi>b</mi><mo>←</mo><mo stretchy="false">{</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">}</mo><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mi>x</mi><mi>y</mi><mo separator="true">,</mo><mtext> </mtext><msub><mi>z</mi><mn>1</mn></msub><mo>←</mo><msub><mi>Z</mi><mi>p</mi></msub><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mi>Z</mi><mo>=</mo><msub><mi>z</mi><mi>b</mi></msub><mi>G</mi></mrow></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Pr\left[
+  A(G, xG, yG, Z) = b \;:\;
+  \begin{aligned}
+    &amp;x, y \gets Z_p,\ b \gets \{0,1\}, \\
+    &amp;z_0 = xy,\ z_1 \gets Z_p, \\
+    &amp;Z = z_bG
+  \end{aligned}
+\right] = \frac{1}{2} + \mathrm{negl}(\lambda)
+</annotation></semantics></math></span></p>
+</div>
+<p>In short, given three group elements X, Y and Z, you cannot tell whether they form a Diffie-Hellman tuple or not.</p>
+<div class="message-box assumption-box">
+<p><strong>Assumption 3 (DLog)</strong> A group <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mo stretchy="false">⟨</mo><mi>G</mi><mo stretchy="false">⟩</mo></mrow><annotation encoding="application/x-tex">H = \langle G\rangle</annotation></semantics></math></span> of order <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> is said to satisfy the <em>discrete log</em> assumption if for all PPT <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span>:</p>
+<p class="katex-block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mrow><mo fence="true">[</mo><mi>A</mi><mo stretchy="false">(</mo><mi>G</mi><mo separator="true">,</mo><mi>x</mi><mi>G</mi><mo stretchy="false">)</mo><mo>=</mo><mi>x</mi><mtext>  </mtext><mo>:</mo><mtext>  </mtext><mi>x</mi><mo>←</mo><msub><mi>Z</mi><mi>p</mi></msub><mo fence="true">]</mo></mrow><mo>=</mo><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Pr\left[A(G, xG) = x \;:\; x \gets Z_p\right]
+= \mathrm{negl}(\lambda)
+</annotation></semantics></math></span></p>
+</div>
+<p>In short, given <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">xG</annotation></semantics></math></span>, it is hard to recover <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>.</p>
+<p>Notice that all these assumptions have the same essence of some hardness related to when we put some value in the exponent. Are these assumptions equivalent?</p>
+<figure style="width: 400px; max-width: 100%; margin: 1.5rem auto; text-align: center;">
+  <picture><source type="image/avif" srcset="/blog/26-12-12/orlandi/NLUCy0bmkL-3024.avif 3024w"><source type="image/webp" srcset="/blog/26-12-12/orlandi/NLUCy0bmkL-3024.webp 3024w"><img loading="lazy" decoding="async" src="/blog/26-12-12/orlandi/NLUCy0bmkL-3024.jpeg" alt="chamomile" style="display: block; width: 100%; height: auto;" width="3024" height="4032"></picture>
+  <figcaption style="margin-top: 0.5rem; font-size: 0.875em; font-style: italic;">Gosh I hate teabags that float.</figcaption>
+</figure>
+<h2 id="what-relations-do-we-already-know">What relations do we already know</h2>
+<p>Two relations are trivial: DDH implies CDH and CDH implies DLog. We prove them for completeness.</p>
+<div class="message-box assumption-box">
+<p><strong>Lemma 1 (DDH <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext></mrow><annotation encoding="application/x-tex">\implies</annotation></semantics></math></span> CDH)</strong> Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mo stretchy="false">⟨</mo><mi>G</mi><mo stretchy="false">⟩</mo></mrow><annotation encoding="application/x-tex">H = \langle G\rangle</annotation></semantics></math></span> be a group of order <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> that satisfies DDH. Then it also satisfies CDH.</p>
+<p><em>Proof.</em> Let's assume for contradiction that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span> does not satisfy CDH. That is, there is an algorithm <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> that always returns a group element and computes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>y</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">xyG</annotation></semantics></math></span> from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">xG</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">yG</annotation></semantics></math></span> with a non-negligible success probability of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math></span>. We can now construct an algorithm <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> that can break the DDH assumption: given <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo separator="true">,</mo><mi>Y</mi><mo separator="true">,</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">X, Y, Z</annotation></semantics></math></span>, run <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>Z</mi><mo>^</mo></mover><mo>=</mo><mi>A</mi><mo stretchy="false">(</mo><mi>G</mi><mo separator="true">,</mo><mi>X</mi><mo separator="true">,</mo><mi>Y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\hat{Z} = A(G, X, Y)</annotation></semantics></math></span> and output 0 if <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>Z</mi><mo>^</mo></mover><mo>=</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">\hat{Z} = Z</annotation></semantics></math></span> and 1 otherwise.</p>
+<p>If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b=0</annotation></semantics></math></span>, then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mi>x</mi><mi>y</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">Z=xyG</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> wins exactly when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> answers correctly, which happens with probability <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math></span>. If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b=1</annotation></semantics></math></span>, then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi></mrow><annotation encoding="application/x-tex">Z</annotation></semantics></math></span> is uniformly random and independent of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>Z</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{Z}</annotation></semantics></math></span>. They match with probability <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">1/p</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> wins with probability <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">1-1/p</annotation></semantics></math></span>. Hence,</p>
+<p class="katex-block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mo stretchy="false">[</mo><mi>B</mi><mtext> wins</mtext><mo stretchy="false">]</mo><mo>=</mo><mfrac><mi>e</mi><mn>2</mn></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>p</mi></mrow><mn>2</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mrow><mi>e</mi><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>p</mi></mrow><mn>2</mn></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\Pr[B\text{ wins}] = \frac{e}{2} + \frac{1-1/p}{2}
+= \frac{1}{2} + \frac{e-1/p}{2}.
+</annotation></semantics></math></span></p>
+<p>Since <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">1/p</annotation></semantics></math></span> is negligible, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> has a non-negligible advantage over <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></span>.</p>
+<p>This contradicts our original assumption that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span> satisfies DDH, and hence <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span> must satisfy CDH.</p>
+</div>
+<div class="message-box assumption-box">
+<p><strong>Lemma 2 (CDH <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext></mrow><annotation encoding="application/x-tex">\implies</annotation></semantics></math></span> DLog)</strong> Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mo stretchy="false">⟨</mo><mi>G</mi><mo stretchy="false">⟩</mo></mrow><annotation encoding="application/x-tex">H = \langle G\rangle</annotation></semantics></math></span> be a group of order <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> that satisfies CDH. Then it also satisfies DLog.</p>
+<p><em>Proof.</em> Let's assume for contradiction that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span> does not satisfy DLog. That is, there is an algorithm <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> that can successfully compute <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">xG</annotation></semantics></math></span> with a non-negligible success probability of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math></span>. We can now construct an algorithm <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> that can break the CDH assumption: given <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo separator="true">,</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X, Y</annotation></semantics></math></span>, run <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo>=</mo><mi>A</mi><mo stretchy="false">(</mo><mi>G</mi><mo separator="true">,</mo><mi>X</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\hat{x} = A(G, X)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>A</mi><mo stretchy="false">(</mo><mi>G</mi><mo separator="true">,</mo><mi>Y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\hat{y} = A(G, Y)</annotation></semantics></math></span> with independent randomness, and output <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mover accent="true"><mi>x</mi><mo>^</mo></mover><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo stretchy="false">)</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">(\hat{x}\hat{y})G</annotation></semantics></math></span>. Since <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span> are sampled independently, both calls succeed with probability <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">e^2</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> wins with probability at least <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">e^2</annotation></semantics></math></span>, which is non-negligible.</p>
+<p>This contradicts our original assumption that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span> satisfies CDH, and hence <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span> must satisfy DLog.</p>
+</div>
+<h2 id="what-about-the-other-way">What about the other way?</h2>
+<p>Is the converse of the above statements also true? That is, (1) Does CDH imply DDH? and (2) Does DLog imply CDH? There has been some work on both statements.</p>
+<p><strong>Does CDH imply DDH?</strong> For the first case, we know of some examples of groups in which even if we assume CDH holds, DDH provably does not hold.</p>
+<div class="message-box assumption-box">
+<p><strong>Lemma 3</strong> Consider a cyclic group <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mo stretchy="false">⟨</mo><mi>G</mi><mo stretchy="false">⟩</mo></mrow><annotation encoding="application/x-tex">H = \langle G\rangle</annotation></semantics></math></span> of known order <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>p</mi></mrow><annotation encoding="application/x-tex">2p</annotation></semantics></math></span> for a prime <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>. Suppose CDH holds for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span>. Still, DDH does not hold for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span>.</p>
+<p><em>Proof.</em> Given <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo separator="true">,</mo><mi>Y</mi><mo separator="true">,</mo><mi>Z</mi><mo>∈</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">X, Y, Z \in H</annotation></semantics></math></span>, we can construct an algorithm that succeeds in checking whether <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo separator="true">,</mo><mi>Y</mi><mo separator="true">,</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">X, Y, Z</annotation></semantics></math></span> form a DDH tuple:</p>
+<ol>
+<li>Set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>x</mi></msub><mo>=</mo><mn>1</mn><mo stretchy="false">{</mo><mi>p</mi><mi>X</mi><mo>=</mo><msub><mn>0</mn><mi>H</mi></msub><mo stretchy="false">}</mo><mo separator="true">,</mo><msub><mi>e</mi><mi>y</mi></msub><mo>=</mo><mn>1</mn><mo stretchy="false">{</mo><mi>p</mi><mi>Y</mi><mo>=</mo><msub><mn>0</mn><mi>H</mi></msub><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">e_x = 1\{pX = 0_H\}, e_y = 1\{pY = 0_H\}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>z</mi></msub><mo>=</mo><mn>1</mn><mo stretchy="false">{</mo><mi>p</mi><mi>Z</mi><mo>=</mo><msub><mn>0</mn><mi>H</mi></msub><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">e_z = 1\{pZ = 0_H\}</annotation></semantics></math></span></li>
+<li>Output <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>z</mi></msub><mo>⊕</mo><mo stretchy="false">(</mo><msub><mi>e</mi><mi>x</mi></msub><mo>∨</mo><msub><mi>e</mi><mi>y</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">e_z \oplus (e_x \lor e_y)</annotation></semantics></math></span></li>
+</ol>
+<p>Let's see what's happening here. Multiplying a group element with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> gives you either <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mn>0</mn><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">0_H</annotation></semantics></math></span> or <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">pG</annotation></semantics></math></span>. Why? If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>x</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">X = xG</annotation></semantics></math></span> for some <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><msub><mi>Z</mi><mrow><mn>2</mn><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">x\in Z_{2p}</annotation></semantics></math></span>, then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>X</mi><mo>=</mo><mi>p</mi><mi>x</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">pX = pxG</annotation></semantics></math></span>. If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> is even, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">px</annotation></semantics></math></span> is a multiple of the order <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>p</mi></mrow><annotation encoding="application/x-tex">2p</annotation></semantics></math></span>, hence <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>X</mi><mo>=</mo><msub><mn>0</mn><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">pX = 0_H</annotation></semantics></math></span>. If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> is odd, that is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x = 2n + 1</annotation></semantics></math></span>, then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>x</mi><mo>=</mo><mn>2</mn><mi>p</mi><mi>n</mi><mo>+</mo><mi>p</mi><mo>≡</mo><mi>p</mi><mspace></mspace><mspace width="0.4444em"></mspace><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mspace width="0.3333em"></mspace><mn>2</mn><mi>p</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">px = 2pn + p \equiv p \pmod{2p}</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>X</mi><mo>=</mo><mi>p</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">pX = pG</annotation></semantics></math></span>. So this acts as the test of parity of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>. So, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">e_x</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">e_y</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>z</mi></msub></mrow><annotation encoding="application/x-tex">e_z</annotation></semantics></math></span> denote whether <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo separator="true">,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x, y</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span> are even or not, respectively.</p>
+<p>If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo separator="true">,</mo><mi>Y</mi><mo separator="true">,</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">X, Y, Z</annotation></semantics></math></span> is a DDH tuple (w.p. 1/2), then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>x</mi><mo>⋅</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">z = x \cdot y</annotation></semantics></math></span>. That means that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span> is even if either of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> or <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span> is even. So, in this case, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>z</mi></msub><mo>=</mo><msub><mi>e</mi><mi>x</mi></msub><mo>∨</mo><msub><mi>e</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">e_z = e_x \lor e_y</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>z</mi></msub><mo>⊕</mo><mo stretchy="false">(</mo><msub><mi>e</mi><mi>x</mi></msub><mo>∨</mo><msub><mi>e</mi><mi>y</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">e_z \oplus (e_x \lor e_y) = 0</annotation></semantics></math></span> and our distinguisher always wins in this case.</p>
+<p>If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo separator="true">,</mo><mi>Y</mi><mo separator="true">,</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">X, Y, Z</annotation></semantics></math></span> is not a DDH tuple (w.p. 1/2), then there is no relation between parities of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo separator="true">,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x, y</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span>. So we only win with probability <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></span>.</p>
+<p>The total probability of winning is therefore <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>⋅</mo><mn>1</mn><mo>+</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>⋅</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>3</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/2 \cdot 1 + 1/2 \cdot 1/2 = 3/4</annotation></semantics></math></span>, which is a non-negligible win advantage over <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></span>.</p>
+</div>
+<p>More generally, all groups with pairings satisfy this case. In fact, this motivates a new group definition: groups that satisfy CDH even when an adversary is given a DDH oracle are said to satisfy the <em>GapDH</em> assumption.</p>
+<p><strong>Does DLog imply CDH?</strong> In this case, existing results are of a different essence. We know of groups where both assumptions are equivalent: DLog is a necessary and sufficient assumption for CDH. Prior works do not construct a group (similar to the previous simple construction) where even if DLog is assumed to be hard, CDH is easy.</p>
+<h2 id="this-paper-construction-of-a-group-satisfying-dlog-but-not-cdh">This paper: construction of a group satisfying DLog but not CDH</h2>
+<p>As the sub-heading says, for a prime <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> this paper constructs a group of order <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">p^2</annotation></semantics></math></span> in which CDH does not hold even if DLog holds.</p>
+<div class="message-box assumption-box">
+<p><strong>Lemma 4</strong> Consider a group <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mo stretchy="false">⟨</mo><mi>G</mi><mo stretchy="false">⟩</mo></mrow><annotation encoding="application/x-tex">H = \langle G\rangle</annotation></semantics></math></span> of prime order <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> which satisfies DLog. Construct a new group <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mo stretchy="false">(</mo><msub><mi>Z</mi><mi>p</mi></msub><mo>×</mo><mi>H</mi><mo separator="true">,</mo><mo>⊞</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H&#x27; = (Z_p \times H, \boxplus)</annotation></semantics></math></span> of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">p^2</annotation></semantics></math></span> elements (and order). Operation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⊞</mo></mrow><annotation encoding="application/x-tex">\boxplus</annotation></semantics></math></span> is defined by:</p>
+<p class="katex-block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>X</mi><mo stretchy="false">)</mo><mo>⊞</mo><mo stretchy="false">(</mo><mi>b</mi><mo separator="true">,</mo><mi>Y</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mspace></mspace><mspace width="1em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mtext> </mtext><mtext> </mtext><mi>p</mi><mo separator="true">,</mo><mi>X</mi><mo>+</mo><mi>Y</mi><mo>+</mo><mo stretchy="false">⌊</mo><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mi>p</mi></mfrac><mo stretchy="false">⌋</mo><mi>G</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a, X) \boxplus (b, Y) = (a + b \mod p,  X+Y + \lfloor \frac{a+b}{p}\rfloor G)
+</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><msub><mn>0</mn><mi>H</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0, 0_H)</annotation></semantics></math></span> is the identity and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><msub><mn>0</mn><mi>H</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1, 0_H)</annotation></semantics></math></span> is the generator of the group.</p>
+<p>The group <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">H&#x27;</annotation></semantics></math></span> satisfies DLog, but not CDH.</p>
+<p><em>Proof.</em> See the proofs of Lemmas 6 and 7. Together they imply this lemma.</p>
+</div>
+<p>Before we prove this, let's see the intuition behind the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⊞</mo></mrow><annotation encoding="application/x-tex">\boxplus</annotation></semantics></math></span> operation. When we add two numbers in the standard decimal system, we add the lower digits and add the carry to the upper digits. This is exactly that: we work over modulo-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> digits rather than <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn></mrow><annotation encoding="application/x-tex">10</annotation></semantics></math></span>, we limit ourselves to two digits, and the higher digit is over the exponent. If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>x</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">X = xG</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>y</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">Y = yG</annotation></semantics></math></span>, then the second digit of the result is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo>+</mo><mo stretchy="false">⌊</mo><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mi>p</mi></mfrac><mo stretchy="false">⌋</mo><mo stretchy="false">)</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">(x + y + \lfloor \frac{a+b}{p}\rfloor)G</annotation></semantics></math></span>. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⌊</mo><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mi>p</mi></mfrac><mo stretchy="false">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor \frac{a+b}{p}\rfloor</annotation></semantics></math></span> is the carry bit.</p>
+<p>We know how to do addition in this group. What is the corresponding multiplication (with a scalar) operation? You can use the same intuition to get the result. But I recommend you to prove it; you can do it using induction. Given an expression for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>⋅</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><msub><mn>0</mn><mi>H</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">q\cdot(1, 0_H)</annotation></semantics></math></span>, does the same expression work for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>q</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>⋅</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><msub><mn>0</mn><mi>H</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(q+1)\cdot(1, 0_H)</annotation></semantics></math></span>?</p>
+<div class="message-box assumption-box">
+<p><strong>Lemma 5</strong> Consider <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">H&#x27;</annotation></semantics></math></span> defined in Lemma 4. Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>∈</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">q \in Z</annotation></semantics></math></span>. Then, the expression for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>⋅</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><msub><mn>0</mn><mi>H</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">q \cdot (1, 0_H)</annotation></semantics></math></span>, that is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><msub><mn>0</mn><mi>H</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1, 0_H)</annotation></semantics></math></span> added <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math></span> times, is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>q</mi><mspace></mspace><mspace width="0.6667em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mtext> </mtext><mtext> </mtext><mi>p</mi><mo separator="true">,</mo><mo stretchy="false">⌊</mo><mfrac><mrow><mi>q</mi><mspace></mspace><mspace width="0.6667em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mtext> </mtext><mtext> </mtext><msup><mi>p</mi><mn>2</mn></msup></mrow><mi>p</mi></mfrac><mo stretchy="false">⌋</mo><mi>G</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(q \mod p, \lfloor \frac{q\mod p^2}{p}\rfloor G)</annotation></semantics></math></span>.</p>
+</div>
+<p>Now, to prove Lemma 4, we need to show two things: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">H&#x27;</annotation></semantics></math></span> satisfies DLog and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">H&#x27;</annotation></semantics></math></span> does not satisfy CDH. We first show <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">H&#x27;</annotation></semantics></math></span> satisfies DLog. (p.s. paper shows a stronger lemma: DLog is <em>equivalent</em> for both groups.)</p>
+<div class="message-box assumption-box">
+<p><strong>Lemma 6</strong> If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span> satisfies DLog, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">H&#x27;</annotation></semantics></math></span> satisfies DLog.</p>
+<p><em>Proof.</em> Assume for contradiction that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">H&#x27;</annotation></semantics></math></span> does not satisfy DLog. There is a PPT <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> that solves DLog for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">H&#x27;</annotation></semantics></math></span> with success probability <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math></span>. We can build a PPT <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> that solves DLog in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span>:</p>
+<ol>
+<li>Receive <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∈</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">X \in H</annotation></semantics></math></span> from the challenger and sample a uniform <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∈</mo><msub><mi>Z</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">a \in Z_p</annotation></semantics></math></span>.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>A</mi><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><msub><mn>0</mn><mi>H</mi></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>X</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">t = A((1, 0_H), (a, X))</annotation></semantics></math></span></li>
+<li>Output <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⌊</mo><mi>t</mi><mi mathvariant="normal">/</mi><mi>p</mi><mo stretchy="false">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor t/p\rfloor</annotation></semantics></math></span></li>
+</ol>
+<p>The input <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> gets is uniformly random. If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> succeeds with probability <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> succeeds with probability <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math></span>, as it simply extracts the higher digit, which should be the hidden exponent of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span>.</p>
+</div>
+<p>Now, we show that CDH is not satisfied by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">H&#x27;</annotation></semantics></math></span>.</p>
+<div class="message-box assumption-box">
+<p><strong>Lemma 7</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">H&#x27;</annotation></semantics></math></span> does not satisfy CDH. Specifically, the following algorithm computes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mi>y</mi><mo stretchy="false">)</mo><mo>⋅</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><msub><mn>0</mn><mi>H</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Z = (xy)\cdot (1, 0_H)</annotation></semantics></math></span> from just <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>x</mi><mo>⋅</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><msub><mn>0</mn><mi>H</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">X = x\cdot (1, 0_H)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>y</mi><mo>⋅</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><msub><mn>0</mn><mi>H</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Y = y\cdot (1, 0_H)</annotation></semantics></math></span> (without access to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span>) with probability 1:</p>
+<ol>
+<li>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo separator="true">,</mo><msup><mi>X</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">X = (x_0, X&#x27;)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mn>0</mn></msub><mo separator="true">,</mo><msup><mi>Y</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Y = (y_0, Y&#x27;)</annotation></semantics></math></span></li>
+<li>Output <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><msub><mi>y</mi><mn>0</mn></msub><mspace></mspace><mspace width="0.6667em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mtext> </mtext><mtext> </mtext><mi>p</mi><mo separator="true">,</mo><mtext> </mtext><msub><mi>x</mi><mn>0</mn></msub><mo>⋅</mo><msup><mi>Y</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>+</mo><msub><mi>y</mi><mn>0</mn></msub><mo>⋅</mo><msup><mi>X</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>+</mo><mo stretchy="false">(</mo><mo stretchy="false">⌊</mo><mfrac><mrow><msub><mi>x</mi><mn>0</mn></msub><msub><mi>y</mi><mn>0</mn></msub></mrow><mi>p</mi></mfrac><mo stretchy="false">⌋</mo><mo stretchy="false">)</mo><mi>G</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x_0y_0 \mod p,\ x_0\cdot Y&#x27; + y_0\cdot X&#x27; + (\lfloor \frac{x_0 y_0}{p}\rfloor)G)</annotation></semantics></math></span></li>
+</ol>
+<p><em>Proof.</em> All we need to show is that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mi>y</mi><mo stretchy="false">)</mo><mo>⋅</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><msub><mn>0</mn><mi>H</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(xy)\cdot (1, 0_H)</annotation></semantics></math></span> is equal to the element output by the algorithm. Based on the definition of the group, it is clear that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mi>x</mi><mspace></mspace><mspace width="0.6667em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mtext> </mtext><mtext> </mtext><mi>p</mi></mrow><annotation encoding="application/x-tex">x_0 = x \mod p</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mn>0</mn></msub><mo>=</mo><mi>y</mi><mspace></mspace><mspace width="0.6667em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mtext> </mtext><mtext> </mtext><mi>p</mi></mrow><annotation encoding="application/x-tex">y_0 = y \mod p</annotation></semantics></math></span>. Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false">⌊</mo><mfrac><mi>x</mi><mi>p</mi></mfrac><mo stretchy="false">⌋</mo></mrow><annotation encoding="application/x-tex">x_1 = \lfloor\frac{x}{p}\rfloor</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false">⌊</mo><mfrac><mi>y</mi><mi>p</mi></mfrac><mo stretchy="false">⌋</mo></mrow><annotation encoding="application/x-tex">y_1 = \lfloor\frac{y}{p}\rfloor</annotation></semantics></math></span>. Per definition of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><msub><mi>x</mi><mn>1</mn></msub><mi>G</mi></mrow><annotation encoding="application/x-tex">X&#x27; = x_1G</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Y</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><msub><mi>y</mi><mn>1</mn></msub><mi>G</mi></mrow><annotation encoding="application/x-tex">Y&#x27;=y_1G</annotation></semantics></math></span>. Also:</p>
+<p class="katex-block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>p</mi><mo>⋅</mo><msub><mi>x</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">x = x_0 + p \cdot x_1
+</annotation></semantics></math></span></p>
+<p class="katex-block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><msub><mi>y</mi><mn>0</mn></msub><mo>+</mo><mi>p</mi><mo>⋅</mo><msub><mi>y</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">y = y_0 + p \cdot y_1
+</annotation></semantics></math></span></p>
+<p>Hence,</p>
+<p class="katex-block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>x</mi><mi>y</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub><msub><mi>y</mi><mn>0</mn></msub><mo>+</mo><mi>p</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><msub><mi>y</mi><mn>1</mn></msub><mo>+</mo><msub><mi>y</mi><mn>0</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>+</mo><msup><mi>p</mi><mn>2</mn></msup><msub><mi>x</mi><mn>1</mn></msub><msub><mi>y</mi><mn>1</mn></msub></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>≡</mo><msub><mi>x</mi><mn>0</mn></msub><msub><mi>y</mi><mn>0</mn></msub><mo>+</mo><mi>p</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><msub><mi>y</mi><mn>1</mn></msub><mo>+</mo><msub><mi>y</mi><mn>0</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mspace></mspace><mspace width="1em"></mspace><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mspace width="0.3333em"></mspace><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+xy &amp;= x_0y_0 + p(x_0y_1 + y_0x_1) + p^2x_1y_1 \\
+   &amp;\equiv x_0y_0 + p(x_0y_1 + y_0x_1) \pmod{p^2}
+\end{aligned}
+</annotation></semantics></math></span></p>
+<p class="katex-block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mi>y</mi><mo>≡</mo><msub><mi>x</mi><mn>0</mn></msub><msub><mi>y</mi><mn>0</mn></msub><mspace></mspace><mspace width="1em"></mspace><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mspace width="0.3333em"></mspace><mi>p</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">xy \equiv x_0y_0 \pmod{p}
+</annotation></semantics></math></span></p>
+<p>Notice that one of the terms vanishes when working mod <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">p^2</annotation></semantics></math></span> and three terms vanish when working mod <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>. Using Lemma 5, we have:</p>
+<p class="katex-block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mi>y</mi><mo stretchy="false">)</mo><mo>⋅</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><msub><mn>0</mn><mi>H</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mi>y</mi><mspace></mspace><mspace width="1em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mtext> </mtext><mtext> </mtext><mi>p</mi><mo separator="true">,</mo><mo stretchy="false">⌊</mo><mfrac><mrow><mi>x</mi><mi>y</mi><mspace></mspace><mspace width="1em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mtext> </mtext><mtext> </mtext><msup><mi>p</mi><mn>2</mn></msup></mrow><mi>p</mi></mfrac><mo stretchy="false">⌋</mo><mi>G</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(xy)\cdot (1, 0_H) = (xy \mod p, \lfloor\frac{xy \mod p^2}{p}\rfloor G)
+</annotation></semantics></math></span></p>
+<p class="katex-block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>=</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><msub><mi>y</mi><mn>0</mn></msub><mspace></mspace><mspace width="1em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mtext> </mtext><mtext> </mtext><mi>p</mi><mo separator="true">,</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><msub><mi>y</mi><mn>1</mn></msub><mo>+</mo><msub><mi>y</mi><mn>0</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><mo stretchy="false">⌊</mo><mfrac><mrow><msub><mi>x</mi><mn>0</mn></msub><msub><mi>y</mi><mn>0</mn></msub></mrow><mi>p</mi></mfrac><mo stretchy="false">⌋</mo><mo stretchy="false">)</mo><mi>G</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (x_0y_0 \mod p, (x_0y_1 + y_0x_1 + \lfloor\frac{x_0y_0}{p}\rfloor)G)
+</annotation></semantics></math></span></p>
+<p class="katex-block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>=</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><msub><mi>y</mi><mn>0</mn></msub><mspace></mspace><mspace width="1em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mtext> </mtext><mtext> </mtext><mi>p</mi><mo separator="true">,</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><msub><mi>y</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mi>G</mi><mo>+</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mn>0</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mi>G</mi><mo>+</mo><mo stretchy="false">⌊</mo><mfrac><mrow><msub><mi>x</mi><mn>0</mn></msub><msub><mi>y</mi><mn>0</mn></msub></mrow><mi>p</mi></mfrac><mo stretchy="false">⌋</mo><mi>G</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (x_0y_0 \mod p, (x_0y_1)G + (y_0x_1)G + \lfloor\frac{x_0y_0}{p}\rfloor G)
+</annotation></semantics></math></span></p>
+<p class="katex-block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>=</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><msub><mi>y</mi><mn>0</mn></msub><mspace></mspace><mspace width="1em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mtext> </mtext><mtext> </mtext><mi>p</mi><mo separator="true">,</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="false">(</mo><msub><mi>y</mi><mn>1</mn></msub><mi>G</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>y</mi><mn>0</mn></msub><mo stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mi>G</mi><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">⌊</mo><mfrac><mrow><msub><mi>x</mi><mn>0</mn></msub><msub><mi>y</mi><mn>0</mn></msub></mrow><mi>p</mi></mfrac><mo stretchy="false">⌋</mo><mi>G</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (x_0y_0 \mod p, x_0(y_1G) + y_0(x_1G) + \lfloor\frac{x_0y_0}{p}\rfloor G)
+</annotation></semantics></math></span></p>
+<p class="katex-block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>=</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><msub><mi>y</mi><mn>0</mn></msub><mspace></mspace><mspace width="1em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mtext> </mtext><mtext> </mtext><mi>p</mi><mo separator="true">,</mo><msub><mi>x</mi><mn>0</mn></msub><msup><mi>Y</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>+</mo><msub><mi>y</mi><mn>0</mn></msub><msup><mi>X</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>+</mo><mo stretchy="false">⌊</mo><mfrac><mrow><msub><mi>x</mi><mn>0</mn></msub><msub><mi>y</mi><mn>0</mn></msub></mrow><mi>p</mi></mfrac><mo stretchy="false">⌋</mo><mi>G</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (x_0y_0 \mod p, x_0Y&#x27; + y_0X&#x27; + \lfloor\frac{x_0y_0}{p}\rfloor G)
+</annotation></semantics></math></span></p>
+<p>which is exactly what the algorithm outputs. Hence, the algorithm outputs the solution to the CDH problem in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">H&#x27;</annotation></semantics></math></span>.</p>
+</div>
+<p>Pretty elegant! We therefore have a group that satisfies DLog but not CDH. We have more reason why we should be precise on what assumptions we make.</p>
+<h2 id="open-problem">Open Problem</h2>
+<p>The paper mentions:</p>
+<blockquote class="quote">
+<p>Moreover, we are not aware of any group family in which the two assumptions [CDH and DDH] are provably equivalent and plausibly hold.</p>
+</blockquote>
+<p>Translated, we do not know of a group structure that, if it satisfies CDH, also satisfies DDH, and vice versa. The paper mentions that we do have a counterpart result for DLog and CDH. The CDH–DDH pair is unexplored.</p>
+
+<ul class="links-nextprev"><li class="links-nextprev-prev">← Previous<br> <a href="/blog/26-11-22/security2/">Security Proofs #2: Security Games and ElGamal</a></li>
+</ul>
+
+			</heading-anchors>
+		</main>
+
+		<!-- This page `/blog/26-12-12/orlandi/` was built on 2026-12-13T04:01:45.033Z -->
+		<script type="module" src="/dist/cC8wS6ZjFU.js"></script>
+	</body>
+</html>

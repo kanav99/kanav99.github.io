@@ -113,6 +113,20 @@ p {
 	line-height: 1.5;
 }
 
+.quote {
+	margin: 1.25rem 0;
+	padding: 0.5rem 1rem;
+	border-inline-start: 3px solid var(--color-gray-50);
+}
+
+.quote > :first-child {
+	margin-block-start: 0;
+}
+
+.quote > :last-child {
+	margin-block-end: 0;
+}
+
 li {
 	line-height: 1.5;
 }
@@ -357,6 +371,25 @@ img[alt=meimg] {
 .message-box ol {
 	margin-top: 0;
 }
+
+.assumption-box {
+	font-size: inherit;
+}
+
+.assumption-box > .katex-block {
+	margin-block-start: 0.875rem;
+	overflow-x: auto;
+}
+
+.assumption-box > :first-child {
+	margin-block-start: 0;
+}
+
+.assumption-box > .katex-block > .katex {
+	display: block;
+	min-width: 100%;
+	width: max-content;
+}
 /**
  * okaidia theme for JavaScript, CSS and HTML
  * Loosely based on Monokai textmate theme by http://www.monokai.nl/
@@ -567,7 +600,7 @@ pre[class*="language-diff-"] {
 			</heading-anchors>
 		</main>
 
-		<!-- This page `/blog/26-11-08/cbc-tsh-lft/` was built on 2026-12-10T15:52:44.431Z -->
+		<!-- This page `/blog/26-11-08/cbc-tsh-lft/` was built on 2026-12-13T04:01:45.032Z -->
 		<script type="module" src="/dist/cC8wS6ZjFU.js"></script>
 	</body>
 </html>
