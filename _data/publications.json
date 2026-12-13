@@ -1,5 +1,12 @@
 [
 	{
+		"title": "A note on decomposing Zerocash and Zexe-style protocols for post-quantum and post-compromise security.",
+		"url": "https://secparam.com/pq_zcash_zexe.pdf",
+		"authors": "Varaa Kukreti, Kanav Gupta, Gabriel Kaptchuk, Ian Miers",
+		"venue": "Ian's personal website",
+		"year": "2026"
+	},
+	{
 		"title": "Private and Verifiable Outsourcing of Open-Weight LLM Inference",
 		"url": "https://eprint.iacr.org/2026/1849",
 		"authors": "Kanav Gupta, Jonathan Katz, Ian Miers",
