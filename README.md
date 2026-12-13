@@ -67,6 +67,30 @@ published: false
 Set `published: true` or omit the option to publish the post. Use YAML booleans
 without quotes. The existing `draft` option still applies independently.
 
+## Assumption boxes
+
+Wrap an assumption in these tags to box its Markdown and equations.
+
+```md
+{% assumption %}
+**Assumption 1 (Example)** The event $E$ has probability at most $\varepsilon$.
+
+$$
+\Pr[E] \leq \varepsilon
+$$
+{% endassumption %}
+```
+
+## Quotes
+
+Wrap a block quotation in these tags. The text inside supports Markdown.
+
+```md
+{% quote %}
+Quoted text goes here.
+{% endquote %}
+```
+
 ## Features
 
 - Using [Eleventy v3](https://github.com/11ty/eleventy/releases/tag/v3.0.0) with zero-JavaScript output.

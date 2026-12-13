@@ -135,6 +135,15 @@ export default async function(eleventyConfig) {
 		return (new Date()).toISOString();
 	});
 
+	eleventyConfig.addPairedShortcode("assumption", (content) => {
+		// Blank lines let Markdown render inside the HTML wrapper.
+		return `\n\n<div class="message-box assumption-box">\n\n${content}\n\n</div>\n\n`;
+	});
+
+	eleventyConfig.addPairedShortcode("quote", (content) => {
+		return `\n\n<blockquote class="quote">\n\n${content}\n\n</blockquote>\n\n`;
+	});
+
 	// Features to make your build faster (when you need them)
 
 	// If your passthrough copy gets heavy and cumbersome, add this line

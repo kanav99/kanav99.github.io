@@ -22,3 +22,22 @@
 .message-box ol {
 	margin-top: 0;
 }
+
+.assumption-box {
+	font-size: inherit;
+}
+
+.assumption-box > .katex-block {
+	margin-block-start: 0.875rem;
+	overflow-x: auto;
+}
+
+.assumption-box > :first-child {
+	margin-block-start: 0;
+}
+
+.assumption-box > .katex-block > .katex {
+	display: block;
+	min-width: 100%;
+	width: max-content;
+}

@@ -99,6 +99,20 @@ p {
 	line-height: 1.5;
 }
 
+.quote {
+	margin: 1.25rem 0;
+	padding: 0.5rem 1rem;
+	border-inline-start: 3px solid var(--color-gray-50);
+}
+
+.quote > :first-child {
+	margin-block-start: 0;
+}
+
+.quote > :last-child {
+	margin-block-end: 0;
+}
+
 li {
 	line-height: 1.5;
 }
