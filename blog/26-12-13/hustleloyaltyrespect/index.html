@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="google-site-verification" content="37QN2G4dhBlWX_eohFNwgnw7arvAC7rNzlPV56X6jqc">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Sunny day in DC</title>
+		<meta name="description" content="anti- random oracle model propaganda">
+		<link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="Kanav&#39;s Blog">
+		
+		
+		
+		
+		<style>/* This is an arbitrary CSS string added to the bundle */
+/* Defaults */
+:root {
+	--font-family: -apple-system, system-ui, sans-serif;
+	--font-family-monospace: Consolas, Menlo, Monaco, Andale Mono WT, Andale Mono, Lucida Console, Lucida Sans Typewriter, DejaVu Sans Mono, Bitstream Vera Sans Mono, Liberation Mono, Nimbus Mono L, Courier New, Courier, monospace;
+}
+
+/* Theme colors */
+:root {
+	--color-gray-20: #e0e0e0;
+	--color-gray-50: #C0C0C0;
+	--color-gray-90: #333;
+
+	--background-color: #fff;
+
+	--text-color: var(--color-gray-90);
+	--text-color-link: #082840;
+	--text-color-link-active: #082840; /* #5f2b48 */
+	--text-color-link-visited: #082840; /* #17050F */
+
+	--syntax-tab-size: 2;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--color-gray-20: #e0e0e0;
+		--color-gray-50: #C0C0C0;
+		--color-gray-90: #dad8d8;
+
+		/* --text-color is assigned to --color-gray-_ above */
+		--text-color-link: #1493fb;
+		--text-color-link-active: #1493fb; /* #6969f7 */
+		--text-color-link-visited: #1493fb; /* #a6a6f8 */
+
+		--background-color: #15202b;
+	}
+}
+
+
+/* Global stylesheet */
+* {
+	box-sizing: border-box;
+}
+
+@view-transition {
+	navigation: auto;
+}
+
+html,
+body {
+	padding: 0;
+	margin: 0 auto;
+	font-family: var(--font-family);
+	color: var(--text-color);
+	background-color: var(--background-color);
+}
+html {
+	overflow-y: scroll;
+}
+body {
+	max-width: 50em;
+}
+
+/* https://www.a11yproject.com/posts/how-to-hide-content/ */
+.visually-hidden:not(:focus):not(:active) {
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	height: 1px;
+	overflow: hidden;
+	position: absolute;
+	white-space: nowrap;
+	width: 1px;
+}
+
+/* Fluid images via https://www.zachleat.com/web/fluid-images/ */
+img{
+  max-width: 100%;
+}
+img[width][height] {
+  height: auto;
+}
+img[src$=".svg"] {
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+video,
+iframe {
+	width: 100%;
+	height: auto;
+}
+iframe {
+	aspect-ratio: 16/9;
+}
+
+p:last-child {
+	margin-bottom: 0;
+}
+p {
+	line-height: 1.5;
+}
+
+.quote {
+	margin: 1.25rem 0;
+	padding: 0.5rem 1rem;
+	border-inline-start: 3px solid var(--color-gray-50);
+}
+
+.quote > :first-child {
+	margin-block-start: 0;
+}
+
+.quote > :last-child {
+	margin-block-end: 0;
+}
+
+li {
+	line-height: 1.5;
+}
+
+a[href] {
+	color: var(--text-color-link);
+}
+a[href]:visited {
+	color: var(--text-color-link-visited);
+}
+a[href]:hover,
+a[href]:active {
+	color: var(--text-color-link-active);
+}
+
+main,
+footer {
+	padding: 1rem;
+}
+main :first-child {
+	margin-top: 0;
+}
+
+header {
+	border-bottom: 1px dashed var(--color-gray-20);
+}
+
+#skip-link {
+	text-decoration: none;
+	background: var(--background-color);
+	color: var(--text-color);
+	padding: 0.5rem 1rem;
+	border: 1px solid var(--color-gray-90);
+	border-radius: 2px;
+}
+
+/* Prevent visually-hidden skip link fom pushing content around when focused */
+#skip-link.visually-hidden:focus {
+	position: absolute;
+	top: 1rem;
+	left: 1rem;
+	/* Ensure it is positioned on top of everything else when it is shown */
+	z-index: 999;
+}
+
+.links-nextprev {
+	display: flex;
+	justify-content: space-between;
+	gap: .5em 1em;
+	list-style: "";
+	border-top: 1px dashed var(--color-gray-20);
+	padding: 1em 0;
+}
+.links-nextprev > * {
+	flex-grow: 1;
+}
+.links-nextprev-next {
+	text-align: right;
+}
+
+table {
+	margin: 1em 0;
+}
+table td,
+table th {
+	padding-right: 1em;
+}
+
+pre,
+code {
+	font-family: var(--font-family-monospace);
+}
+pre:not([class*="language-"]) {
+	margin: .5em 0;
+	line-height: 1.375; /* 22px /16 */
+	-moz-tab-size: var(--syntax-tab-size);
+	-o-tab-size: var(--syntax-tab-size);
+	tab-size: var(--syntax-tab-size);
+	-webkit-hyphens: none;
+	-ms-hyphens: none;
+	hyphens: none;
+	direction: ltr;
+	text-align: left;
+	white-space: pre;
+	word-spacing: normal;
+	word-break: normal;
+	overflow-x: auto;
+}
+code {
+	word-break: break-all;
+}
+
+/* Header */
+header {
+	display: flex;
+	gap: 1em;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	padding: 1em;
+}
+.home-link {
+	flex-grow: 1;
+	font-size: 1em; /* 16px /16 */
+	font-weight: 700;
+}
+.home-link:link:not(:hover) {
+	text-decoration: none;
+}
+
+/* Nav */
+.nav {
+	display: flex;
+	gap: .5em 1em;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+.nav-item {
+	display: inline-block;
+}
+.nav-item a[href]:not(:hover) {
+	text-decoration: none;
+}
+.nav a[href][aria-current="page"] {
+	text-decoration: underline;
+}
+
+/* Posts list */
+.postlist {
+	counter-reset: start-from var(--postlist-index);
+	list-style: none;
+	padding: 0;
+	padding-left: 1.5rem;
+}
+.postlist-item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	counter-increment: start-from -1;
+	margin-bottom: 1em;
+}
+.postlist-item:before {
+	display: inline-block;
+	pointer-events: none;
+	content: "" counter(start-from, decimal-leading-zero) ". ";
+	line-height: 100%;
+	text-align: right;
+	margin-left: -1.5rem;
+}
+.postlist-date,
+.postlist-item:before {
+	font-size: 0.8125em; /* 13px /16 */
+	color: var(--color-gray-90);
+}
+.postlist-date {
+	word-spacing: -0.5px;
+}
+.postlist-link {
+	font-size: 1.1875em; /* 19px /16 */
+	font-weight: 700;
+	flex-basis: calc(100% - 1.5rem);
+	padding-left: .25em;
+	padding-right: .5em;
+	text-underline-position: from-font;
+	text-underline-offset: 0;
+	text-decoration-thickness: 1px;
+}
+.postlist-item-active .postlist-link {
+	font-weight: bold;
+}
+
+/* Tags */
+.post-tag {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	text-transform: capitalize;
+	font-style: italic;
+}
+.postlist-item > .post-tag {
+	align-self: center;
+}
+
+/* Tags list */
+.post-metadata {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: .5em;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+.post-metadata time {
+	margin-right: 1em;
+}
+
+img[alt=meimg] {
+	float: right;
+	width: 30%;
+	margin: 0 0 1em 1em;
+}
+
+/* Papers list */
+.papers-list {
+	list-style: none;
+	padding: 0;
+}
+.papers-list > li {
+	margin-bottom: 1em;
+}
+.paper-authors,
+.paper-venue {
+	font-size: 0.875em; /* 14px /16 */
+	color: var(--color-gray-90);
+}
+.paper-note {
+	font-size: 0.875em;
+	font-style: italic;
+}
+.message-box {
+	--message-accent: var(--text-color-link);
+
+	margin-block: 1.5rem;
+	padding: 0.875rem 1.125rem;
+	border: 1px solid color-mix(in srgb, var(--message-accent) 18%, var(--background-color));
+	border-inline-start: 3px solid color-mix(in srgb, var(--message-accent) 65%, var(--background-color));
+	border-radius: 0.5rem;
+	background-color: color-mix(in srgb, var(--message-accent) 5%, var(--background-color));
+	font-size: 0.9375rem;
+}
+
+.message-box > strong {
+	display: block;
+	color: var(--message-accent);
+}
+
+.message-box > p {
+	margin: 0.375rem 0 0;
+}
+
+.message-box ol {
+	margin-top: 0;
+}
+
+.assumption-box {
+	font-size: inherit;
+}
+
+.assumption-box > .katex-block {
+	margin-block-start: 0.875rem;
+	overflow-x: auto;
+}
+
+.assumption-box > :first-child {
+	margin-block-start: 0;
+}
+
+.assumption-box > .katex-block > .katex {
+	display: block;
+	min-width: 100%;
+	width: max-content;
+}
+/**
+ * okaidia theme for JavaScript, CSS and HTML
+ * Loosely based on Monokai textmate theme by http://www.monokai.nl/
+ * @author ocodia
+ */
+
+code[class*="language-"],
+pre[class*="language-"] {
+	color: #f8f8f2;
+	background: none;
+	text-shadow: 0 1px rgba(0, 0, 0, 0.3);
+	font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+	font-size: 1em;
+	text-align: left;
+	white-space: pre;
+	word-spacing: normal;
+	word-break: normal;
+	word-wrap: normal;
+	line-height: 1.5;
+
+	-moz-tab-size: 4;
+	-o-tab-size: 4;
+	tab-size: 4;
+
+	-webkit-hyphens: none;
+	-moz-hyphens: none;
+	-ms-hyphens: none;
+	hyphens: none;
+}
+
+/* Code blocks */
+pre[class*="language-"] {
+	padding: 1em;
+	margin: .5em 0;
+	overflow: auto;
+	border-radius: 0.3em;
+}
+
+:not(pre) > code[class*="language-"],
+pre[class*="language-"] {
+	background: #272822;
+}
+
+/* Inline code */
+:not(pre) > code[class*="language-"] {
+	padding: .1em;
+	border-radius: .3em;
+	white-space: normal;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+	color: #8292a2;
+}
+
+.token.punctuation {
+	color: #f8f8f2;
+}
+
+.token.namespace {
+	opacity: .7;
+}
+
+.token.property,
+.token.tag,
+.token.constant,
+.token.symbol,
+.token.deleted {
+	color: #f92672;
+}
+
+.token.boolean,
+.token.number {
+	color: #ae81ff;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+	color: #a6e22e;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string,
+.token.variable {
+	color: #f8f8f2;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.function,
+.token.class-name {
+	color: #e6db74;
+}
+
+.token.keyword {
+	color: #66d9ef;
+}
+
+.token.regex,
+.token.important {
+	color: #fd971f;
+}
+
+.token.important,
+.token.bold {
+	font-weight: bold;
+}
+.token.italic {
+	font-style: italic;
+}
+
+.token.entity {
+	cursor: help;
+}
+/*
+ * New diff- syntax
+ */
+
+pre[class*="language-diff-"] {
+	--eleventy-code-padding: 1.25em;
+	padding-left: var(--eleventy-code-padding);
+	padding-right: var(--eleventy-code-padding);
+}
+.token.deleted {
+	background-color: hsl(0, 51%, 37%);
+	color: inherit;
+}
+.token.inserted {
+	background-color: hsl(126, 31%, 39%);
+	color: inherit;
+}
+
+/* Make the + and - characters unselectable for copy/paste */
+.token.prefix.unchanged,
+.token.prefix.inserted,
+.token.prefix.deleted {
+	-webkit-user-select: none;
+	user-select: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding-top: 2px;
+	padding-bottom: 2px;
+}
+.token.prefix.inserted,
+.token.prefix.deleted {
+	width: var(--eleventy-code-padding);
+	background-color: rgba(0,0,0,.2);
+}
+
+/* Optional: full-width background color */
+.token.inserted:not(.prefix),
+.token.deleted:not(.prefix) {
+	display: block;
+	margin-left: calc(-1 * var(--eleventy-code-padding));
+	margin-right: calc(-1 * var(--eleventy-code-padding));
+	text-decoration: none; /* override del, ins, mark defaults */
+	color: inherit; /* override del, ins, mark defaults */
+}</style>
+		
+	</head>
+	<body>
+		<a href="#main" id="skip-link" class="visually-hidden">Skip to main content</a>
+
+		<header>
+			<a href="/" class="home-link">Kanav&#39;s Blog</a>
+			<nav>
+				<h2 class="visually-hidden" id="top-level-navigation-menu">Top level navigation menu</h2>
+				<ul class="nav">
+					<li class="nav-item"><a href="/">Home</a></li>
+					<li class="nav-item"><a href="/blog/">Blog</a></li>
+					<li class="nav-item"><a href="/feed/feed.xml">Feed</a></li>
+				</ul>
+			</nav>
+		</header>
+
+		<main id="main">
+			<heading-anchors>
+				
+
+
+<h1 id="sunny-day-in-dc">Sunny day in DC</h1>
+
+<ul class="post-metadata">
+	<li><time datetime="2026-12-13">13 December 2026</time></li>
+</ul>
+
+<p>Another day out, another cringey blog post with corny photos. I hadn't been to a museum in a while, so I headed to the National Mall.</p>
+<figure style="width: 400px; max-width: 100%; margin: 1.5rem auto; text-align: center;">
+  <picture><source type="image/avif" srcset="/blog/26-12-13/hustleloyaltyrespect/Xu_ksu1303-768.avif 768w"><source type="image/webp" srcset="/blog/26-12-13/hustleloyaltyrespect/Xu_ksu1303-768.webp 768w"><img loading="lazy" decoding="async" src="/blog/26-12-13/hustleloyaltyrespect/Xu_ksu1303-768.jpeg" alt="T" style="display: block; width: 100%; height: auto;" width="768" height="1024"></picture>
+</figure>
+<h2 id="museums">Museums</h2>
+<p>First stop was the Asian Art Museum. It's one of the smaller museums on the Mall and my favorite. This was my third visit. I saw some old Chinese and Iranian pottery and some beautiful paintings. Did ancient artists ever make anything as abstract as modern art?</p>
+<figure style="width: 400px; max-width: 100%; margin: 1.5rem auto; text-align: center;">
+  <picture><source type="image/avif" srcset="/blog/26-12-13/hustleloyaltyrespect/kL1KO_OcEL-1024.avif 1024w"><source type="image/webp" srcset="/blog/26-12-13/hustleloyaltyrespect/kL1KO_OcEL-1024.webp 1024w"><img loading="lazy" decoding="async" src="/blog/26-12-13/hustleloyaltyrespect/kL1KO_OcEL-1024.jpeg" alt="Two paintings, one with a child beside an adult and one with a figure slumped over an open book" style="display: block; width: 100%; height: auto;" width="1024" height="768"></picture>
+  <figcaption style="margin-top: 0.5rem; font-size: 0.875em; font-style: italic;">Even kids in older times hated school</figcaption>
+</figure>
+<p>I wanted somewhere to sit and have coffee, so I went to the café at the Hirshhorn. I had a quick cup, told my AI to work more, and went to see the exhibits.</p>
+<p>Honestly, I don't really get modern art. I did like this one room covered in white graffiti on black walls. Very interesting.</p>
+<figure style="width: 400px; max-width: 100%; margin: 1.5rem auto; text-align: center;">
+  <picture><source type="image/avif" srcset="/blog/26-12-13/hustleloyaltyrespect/WpUU-tYe-f-4284.avif 4284w"><source type="image/webp" srcset="/blog/26-12-13/hustleloyaltyrespect/WpUU-tYe-f-4284.webp 4284w"><img loading="lazy" decoding="async" src="/blog/26-12-13/hustleloyaltyrespect/WpUU-tYe-f-4284.jpeg" alt="A black-and-white mural of a horned devil behind a man in a hat and glasses" style="display: block; width: 100%; height: auto;" width="4284" height="5712"></picture>
+  <figcaption style="margin-top: 0.5rem; font-size: 0.875em; font-style: italic;">Ah, so the devil we keep advocating for is our stando (JoJo reference)</figcaption>
+</figure>
+<h2 id="food">Food</h2>
+<p>I was craving ramen, so I went to <a href="https://rerenlamen.com">Reren Lamen &amp; Bar</a> in Chinatown and ordered Buddha Style Lamen and veggie spring rolls. I wonder how the Buddha would feel about his name being shorthand for vegan on a menu.</p>
+<figure style="width: 400px; max-width: 100%; margin: 1.5rem auto; text-align: center;">
+  <picture><source type="image/avif" srcset="/blog/26-12-13/hustleloyaltyrespect/udEdYIYDT2-5712.avif 5712w"><source type="image/webp" srcset="/blog/26-12-13/hustleloyaltyrespect/udEdYIYDT2-5712.webp 5712w"><img loading="lazy" decoding="async" src="/blog/26-12-13/hustleloyaltyrespect/udEdYIYDT2-5712.jpeg" alt="A bowl of noodle soup with tofu and vegetables beside two spring rolls and dipping sauce" style="display: block; width: 100%; height: auto;" width="5712" height="4284"></picture>
+</figure>
+<p>I was alone, so I got a seat at the bar. I'm Indian, so naturally they figured I'd use a fork. Fair enough. The moment my food arrived, I smugly grabbed a pair of chopsticks from the counter and went for a spring roll. Now, normally I'm no beta. I'm good with chopsticks. I dropped the roll right in front of the waitress, picked it up, and ate it with my hands. I spent the rest of the meal trying to win back my pride by showing her how good I was at eating noodles with chopsticks. But the damage was done...</p>
+<p><strong>Holiday Market.</strong> There's an annual holiday market right in front of the Portrait Gallery near Chinatown. I wanted bomboloni or hot chocolate with marshmallows, but the queue was huge. I ended up buying a cute cup and AN UNCAFFEINATED MASALA CHAI BOOTLEG??? It's called <a href="https://www.pearlfineteas.com/rooibos-no-caffeine/chai-chai-christy">Capetown Chai</a>. It's pretty good, actually.</p>
+<figure style="width: 400px; max-width: 100%; margin: 1.5rem auto; text-align: center;">
+  <picture><source type="image/avif" srcset="/blog/26-12-13/hustleloyaltyrespect/-rWiX4De8_-4284.avif 4284w"><source type="image/webp" srcset="/blog/26-12-13/hustleloyaltyrespect/-rWiX4De8_-4284.webp 4284w"><img loading="lazy" decoding="async" src="/blog/26-12-13/hustleloyaltyrespect/-rWiX4De8_-4284.jpeg" alt="A turquoise cup painted with a yellow bird and a large red flower" style="display: block; width: 100%; height: auto;" width="4284" height="5712"></picture>
+  <figcaption style="margin-top: 0.5rem; font-size: 0.875em; font-style: italic;">A beautiful cup from <a href="https://www.instagram.com/indiblossombyanu/">Indi Blossom by Anu</a></figcaption>
+</figure>
+<p>On my way back to the Gallery Place Metro station, I heard a musician playing <em>The Zephyr Song</em> on an inverted handpan. Nice.</p>
+<p>The last few days have been <a href="https://www.walmart.com/ip/Kinder-Joy-Treat-Toy-Mystery-Mix-Sweet-Cream-and-Two-Crispy-Wafer-Bites-6-count-4-2oz/19561616309?classType=REGULAR&amp;from=/search">kinder. Joy</a> is abundant. I can feel the breeze. I've been cooking regularly and having fun writing these little blogs. I'm getting cravings again, too. Maybe I'll get tacos soon. And idli. I haven't had that in a while. Work's been fun, too. I've been doing a lot of meta-cryptography lately, which I really enjoy. Ew, cringey paragraph.</p>
+<figure style="width: 220px; max-width: 100%; margin: 1.5rem auto; text-align: center;">
+  <!-- Image source: https://media.tenor.com/NhSHQT9nG0oAAAAM/we%27re-cooked-cooked-dog.gif -->
+  <picture><source type="image/avif" srcset="/blog/26-12-13/hustleloyaltyrespect/pPuPi4DyFm-220.avif 220w"><source type="image/webp" srcset="/blog/26-12-13/hustleloyaltyrespect/pPuPi4DyFm-220.webp 220w"><img loading="lazy" decoding="async" src="/blog/26-12-13/hustleloyaltyrespect/pPuPi4DyFm-220.gif" alt="A chocolate Labrador with its eyes closed and its face tilted toward the sunlight" style="display: block; width: 100%; height: auto;" width="220" height="201"></picture>
+  <figcaption style="margin-top: 0.5rem; font-size: 0.875em; font-style: italic;">me feeling the breeze</figcaption>
+</figure>
+<p>(See what I did there? I put a cringey meme after a cringey paragraph so they'd cancel each other out. Cringe's group operation is XOR! Then I said <em>cringe</em> one too many times and brought it right back.)</p>
+
+<ul class="links-nextprev"><li class="links-nextprev-prev">← Previous<br> <a href="/blog/26-12-12/orlandi/">CDH and DLog are no longer straight-up homies</a></li>
+</ul>
+
+			</heading-anchors>
+		</main>
+
+		<!-- This page `/blog/26-12-13/hustleloyaltyrespect/` was built on 2026-12-14T05:32:54.151Z -->
+		<script type="module" src="/dist/cC8wS6ZjFU.js"></script>
+	</body>
+</html>
