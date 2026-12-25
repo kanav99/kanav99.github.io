@@ -7,12 +7,40 @@
   <icon>https://kanav99.github.io/images/feed-photo.jpeg</icon>
   <link href="https://kanav99.github.io/feed/feed.xml" rel="self" />
   <link href="https://kanav99.github.io/" />
-  <updated>2026-12-13T00:00:00Z</updated>
+  <updated>2026-12-24T00:00:00Z</updated>
   <id>https://kanav99.github.io/</id>
   <author>
     <name>Kanav Gupta</name>
     <email>kanav0610@gmail.com</email>
   </author>
+  <entry>
+    <title>Cool Guitar Fact</title>
+    <link href="https://kanav99.github.io/blog/26-12-24/guitar/" />
+    <updated>2026-12-24T00:00:00Z</updated>
+    <id>https://kanav99.github.io/blog/26-12-24/guitar/</id>
+    <media:content url="https://kanav99.github.io/blog/26-12-24/guitar/wdzrxUQWPV-768.jpeg" medium="image" isDefault="true" />
+    <media:thumbnail url="https://kanav99.github.io/blog/26-12-24/guitar/wdzrxUQWPV-768.jpeg" />
+    <content type="html">&lt;p&gt;I learned a cute little fact today about guitar that makes me feel bubbly in my stomach. Will you find it cool? Actually its three facts that altogether ooze coolness.&lt;/p&gt;
+&lt;figure style=&quot;width: 400px; max-width: 100%; margin: 1.5rem auto; text-align: center;&quot;&gt;
+  &lt;picture&gt;&lt;source type=&quot;image/avif&quot; srcset=&quot;https://kanav99.github.io/blog/26-12-24/guitar/wdzrxUQWPV-768.avif 768w&quot;&gt;&lt;source type=&quot;image/webp&quot; srcset=&quot;https://kanav99.github.io/blog/26-12-24/guitar/wdzrxUQWPV-768.webp 768w&quot;&gt;&lt;img loading=&quot;lazy&quot; decoding=&quot;async&quot; src=&quot;https://kanav99.github.io/blog/26-12-24/guitar/wdzrxUQWPV-768.jpeg&quot; alt=&quot;Big Bertha book&quot; style=&quot;display: block; width: 100%; height: auto;&quot; width=&quot;768&quot; height=&quot;1024&quot;&gt;&lt;/picture&gt;
+  &lt;figcaption style=&quot;margin-top: 0.5rem; font-size: 0.875em; font-style: italic;&quot;&gt;&lt;small&gt;&lt;em&gt;Holy bejesus what a chonker of a book&lt;/em&gt;&lt;/small&gt;&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;div class=&quot;message-box assumption-box&quot;&gt;
+&lt;p&gt;&lt;strong&gt;Fact 1.&lt;/strong&gt; Our brain percieves a sound of frequency &lt;span class=&quot;katex&quot;&gt;&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mi&gt;f&lt;/mi&gt;&lt;/mrow&gt;&lt;annotation encoding=&quot;application/x-tex&quot;&gt;2f&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt; similar to a sound of frequency &lt;span class=&quot;katex&quot;&gt;&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi&gt;f&lt;/mi&gt;&lt;/mrow&gt;&lt;annotation encoding=&quot;application/x-tex&quot;&gt;f&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;.&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;There is a lot more generalization to this fact, which I dont necessarily understand, and there is also a good logic behind it. We say the two sounds are the same &lt;em&gt;notes&lt;/em&gt; but &lt;span class=&quot;katex&quot;&gt;&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mi&gt;f&lt;/mi&gt;&lt;/mrow&gt;&lt;annotation encoding=&quot;application/x-tex&quot;&gt;2f&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;-sound has a higher &lt;em&gt;octave&lt;/em&gt;.&lt;/p&gt;
+&lt;div class=&quot;message-box assumption-box&quot;&gt;
+&lt;p&gt;&lt;strong&gt;Fact 2.&lt;/strong&gt; If you tie a string between two pegs, then its frequency would be inversly proportional to the length of the string.&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;Just some physics, nothing to comment about. Refer to Resnick &amp;amp; Halliday for derivation. I cannot point out the chapter, as the book brings back horror for me.&lt;/p&gt;
+&lt;div class=&quot;message-box assumption-box&quot;&gt;
+&lt;p&gt;&lt;strong&gt;Fact 3.&lt;/strong&gt; 12th fret is the same note as the open string on guitar.&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;I think this is something that we learn in guitar 101. But we rarely ask why?&lt;/p&gt;
+&lt;p&gt;To answer this, get a measuring tape and measure the length of any string of the guitar and the length of the string until 12th fret. IT IS EXACTLY HALF!!! This is all three facts in live action.&lt;/p&gt;
+&lt;p&gt;What a beautiful instrument guitar is. It combines biology (fact 1), physics (fact 2) and music (fact 3) to bring out joy and happiness and sorrow and hope in people.&lt;/p&gt;
+</content>
+  </entry>
   <entry>
     <title>Sunny day in DC</title>
     <link href="https://kanav99.github.io/blog/26-12-13/hustleloyaltyrespect/" />
