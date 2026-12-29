@@ -347,6 +347,23 @@ img[alt=meimg] {
 	font-size: 0.875em;
 	font-style: italic;
 }
+
+/* Series list */
+.series-list {
+	list-style: none;
+	padding: 0;
+}
+.series-list > li {
+	margin-bottom: 1em;
+}
+.series-date {
+	font-size: 0.875em; /* 14px /16 */
+	color: var(--color-gray-90);
+}
+.series-description {
+	font-size: 0.875em;
+	font-style: italic;
+}
 .message-box {
 	--message-accent: var(--text-color-link);
 
@@ -661,7 +678,7 @@ pre[class*="language-diff-"] {
 </annotation></semantics></math></span></p>
 <p>The reduction runs the attacker once and does a small amount of extra work, so it is efficient whenever the attacker is. If the attacker had non-negligible advantage, the reduction would have the same advantage against DDH. Therefore, ElGamal is IND-CPA secure under the DDH assumption.</p>
 <h2 id="what-changed-between-the-games">What Changed Between the Games?</h2>
-<p>Replacing the mask was a <strong>game hop</strong>. To justify the hop, we asked what would happen if the attacker's win probability changed by a noticeable amount. The reduction could use that change to distinguish the two DDH distributions, just by checking whether the attacker won. In a longer proof, we might make several hops and bound how much the win probability can change at each step. In <a href="/blog/26-12-14/security3/">Part 3</a>, we formalize this idea as the <strong>hybrid argument</strong> and use it to chain multiple hops together when a proof relies on more than one assumption.</p>
+<p>Replacing the mask was a <strong>game hop</strong>. To justify the hop, we asked what would happen if the attacker's win probability changed by a noticeable amount. The reduction could use that change to distinguish the two DDH distributions, just by checking whether the attacker won. In a longer proof, we might make several hops and bound how much the win probability can change at each step. In <a href="/blog/26-12-29/security3/">Part 3</a>, we formalize this idea as the <strong>hybrid argument</strong> and use it to chain multiple hops together when a proof relies on more than one assumption.</p>
 <p><em>Note:</em> AI used for polishing text and finding bugs.</p>
 
 <ul class="links-nextprev"><li class="links-nextprev-prev">← Previous<br> <a href="/blog/26-11-21/book1/">Book: Vimukta</a></li><li class="links-nextprev-next">Next →<br><a href="/blog/26-12-12/orlandi/">CDH and DLog are no longer straight-up homies</a></li>
@@ -670,7 +687,7 @@ pre[class*="language-diff-"] {
 			</heading-anchors>
 		</main>
 
-		<!-- This page `/blog/26-11-22/security2/` was built on 2026-12-29T18:40:24.644Z -->
+		<!-- This page `/blog/26-11-22/security2/` was built on 2026-12-29T18:51:31.493Z -->
 		<script type="module" src="/dist/cC8wS6ZjFU.js"></script>
 	</body>
 </html>
