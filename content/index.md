@@ -12,7 +12,14 @@ Previously, I used to work with [Dr. Divya Gupta](https://www.microsoft.com/en-u
 
 Email: [firstname]@umd.edu
 
+## Links
+
+- [Papers I loved](/papers/)
+- [A Tutorial of Security Proofs](/security-proofs/)
+
 ## Publications
+
+_This publication list can also be found on my [Google Scholar](https://scholar.google.com/citations?hl=en&user=QEFy_4wAAAAJ) page._
 
 <ul class="publications-list">
 {%- for pub in publications %}
@@ -24,9 +31,3 @@ Email: [firstname]@umd.edu
 {%- endfor %}
 </ul>
 
-_Also on [Google Scholar](https://scholar.google.com/citations?hl=en&user=QEFy_4wAAAAJ)._
-
-## Links
-
-- [Papers I loved](/papers/)
-- [A Tutorial of Security Proofs](/security-proofs/)
