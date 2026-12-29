@@ -29,3 +29,4 @@ _Also on [Google Scholar](https://scholar.google.com/citations?hl=en&user=QEFy_4
 ## Links
 
 - [Papers I loved](/papers/)
+- [A Tutorial of Security Proofs](/security-proofs/)

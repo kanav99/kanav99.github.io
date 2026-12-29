@@ -1,0 +1,23 @@
+---
+title: A Tutorial of Security Proofs
+description: A series of blog posts introducing cryptographic security proofs from first principles.
+---
+<h1>A Tutorial of Security Proofs</h1>
+
+<p>Security proofs are a fundamental skill in cryptography. But they can be challenging to understand and construct without a solid foundation. Moreover, prior works and courses often just handwave the details, leaving learners struggling to grasp the underlying principles.</p>
+
+<p>In this series of blog posts, I will attempt to guide you through the fundamental concepts and techniques needed to understand and construct security proofs.</p>
+
+<ol class="series-list">
+{%- for post in collections.securityProofs %}
+	<li>
+		<a href="{{ post.url }}">{{ post.data.title }}</a>
+		<div class="series-date"><time datetime="{{ post.date | htmlDateString }}">{{ post.date | readableDate }}</time></div>
+		{%- if post.data.description %}
+		<div class="series-description">{{ post.data.description }}</div>
+		{%- endif %}
+	</li>
+{%- else %}
+	<li>(Nothing here yet.)</li>
+{%- endfor %}
+</ol>

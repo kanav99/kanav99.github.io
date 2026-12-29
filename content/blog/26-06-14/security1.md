@@ -2,6 +2,7 @@
 title: "Security Proofs #1: Motivation and Preliminaries"
 description: An introduction to the logic of security proofs, reduction direction, and a worked Diffie–Hellman example.
 date: 2026-06-14
+series: security-proofs
 ---
 
 ## Introduction

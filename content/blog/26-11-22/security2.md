@@ -3,6 +3,7 @@ title: "Security Proofs #2: Security Games and ElGamal"
 description: A first look at security games and a proof of ElGamal encryption under the decisional Diffie–Hellman assumption.
 date: 2026-11-22
 draft: false
+series: security-proofs
 ---
 
 ## Introduction
@@ -121,6 +122,6 @@ The reduction runs the attacker once and does a small amount of extra work, so i
 
 ## What Changed Between the Games?
 
-Replacing the mask was a **game hop**. To justify the hop, we asked what would happen if the attacker's win probability changed by a noticeable amount. The reduction could use that change to distinguish the two DDH distributions, just by checking whether the attacker won. In a longer proof, we might make several hops and bound how much the win probability can change at each step. In [Part 3](/blog/26-12-14/security3/), we formalize this idea as the **hybrid argument** and use it to chain multiple hops together when a proof relies on more than one assumption.
+Replacing the mask was a **game hop**. To justify the hop, we asked what would happen if the attacker's win probability changed by a noticeable amount. The reduction could use that change to distinguish the two DDH distributions, just by checking whether the attacker won. In a longer proof, we might make several hops and bound how much the win probability can change at each step. In [Part 3](/blog/26-12-29/security3/), we formalize this idea as the **hybrid argument** and use it to chain multiple hops together when a proof relies on more than one assumption.
 
 _Note:_ AI used for polishing text and finding bugs.

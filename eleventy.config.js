@@ -144,6 +144,13 @@ export default async function(eleventyConfig) {
 		return `\n\n<blockquote class="quote">\n\n${content}\n\n</blockquote>\n\n`;
 	});
 
+	eleventyConfig.addCollection("securityProofs", (collectionApi) => {
+		return collectionApi
+			.getFilteredByTag("posts")
+			.filter((item) => item.data.series === "security-proofs")
+			.sort((a, b) => a.date - b.date);
+	});
+
 	// Features to make your build faster (when you need them)
 
 	// If your passthrough copy gets heavy and cumbersome, add this line
