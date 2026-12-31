@@ -104,10 +104,9 @@ Since $c$ was arbitrary, $k(\lambda) \cdot \mu(\lambda)$ is negligible. Therefor
 
 *Remark.* Why does Lemma 3.1 ask for a single bound $\mu(\lambda)$ across all hops rather than a separate negligible bound $\mu_i(\lambda)$ for each hop? When $k$ is constant—or when the hops rely on a constant number of distinct assumptions, as in our example above—we can simply take $\mu(\lambda) = \max_i \mu_i(\lambda)$, which is still negligible. When $k = \operatorname{poly}(\lambda)$ grows with $\lambda$, however, a maximum over $k(\lambda)$ arbitrary negligible functions is not guaranteed to stay negligible, so we need a single uniform bound across the hops (for instance, when all hops reduce uniformly to the same underlying assumption). Can you come up with a set of negligible functions that sum up to something not negligible?
 
-<figure style="width: 400px; max-width: 100%; margin: 1.5rem auto; text-align: center;">
-  <img src="ai.jpeg" alt="mistor beast" style="display: block; width: 100%; height: auto;">
-  <figcaption style="margin-top: 0.5rem; font-size: 0.875em; font-style: italic;">The miserable state of AI-generated research, exploited by capitalists like Mr Beast. But we are better, scoff, for we understand our proofs so much better, thanks to the ever omnipresent hybrid lemma.</figcaption>
-</figure>
+{% sidefigure "ai.jpeg", "mistor beast" %}
+The miserable state of AI-generated research, exploited by capitalists like Mr Beast. But we are better, scoff, for we understand our proofs so much better, thanks to the ever omnipresent hybrid lemma.
+{% endsidefigure %}
 
 ## Hybrid Lemma in Action
 
@@ -281,10 +280,9 @@ Because $X \approx_c Y$, the left-hand side is bounded by some negligible functi
 
 Notice why efficient sampleability matters: $D'$ needs to generate the other $k - 1$ samples on its own! (Also, this proof is a nice example of the hybrid argument when $k = \operatorname{poly}(\lambda)$ grows with $\lambda$: picking $i$ at random gives a single reduction $D'$ and avoids having to bound $k(\lambda)$ separate negligible functions.)
 
-<figure style="width: 400px; max-width: 100%; margin: 1.5rem auto; text-align: center;">
-  <img src="christmas.jpeg" alt="Christmas Tree." style="display: block; width: 100%; height: auto;">
-  <figcaption style="margin-top: 0.5rem; font-size: 0.875em; font-style: italic;">I stayed in College Park for the winter break this time. It is super quiet and sometimes pretty.</figcaption>
-</figure>
+{% figure "christmas.jpeg", "Christmas Tree." %}
+I stayed in College Park for the winter break this time. It is super quiet and sometimes pretty.
+{% endfigure %}
 
 ### 3. Statistical indistinguishability implies computational indistinguishability
 

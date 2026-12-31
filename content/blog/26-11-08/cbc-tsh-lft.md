@@ -11,7 +11,6 @@ This fear though, represents my privilege; a privilege that I dont have to deal 
 
 <!-- This also serves as an irrefutable evidence that I dont do drugs. QED -->
 
-<figure style="width: 400px; max-width: 100%; margin: 1.5rem auto; text-align: center;">
-  <img src="cheose.jpeg" alt="grilled cheese" style="display: block; width: 100%; height: auto;">
-  <figcaption style="margin-top: 0.5rem; font-size: 0.875em; font-style: italic;">I cooked (if you can call making grilled cheese cooking) after more than a month. It tasted so good that I took one more picture of the half eaten sandwich, but you probably dont want to see that.</figcaption>
-</figure>
+{% sidefigure "cheose.jpeg", "grilled cheese" %}
+I cooked (if you can call making grilled cheese cooking) after more than a month. It tasted so good that I took one more picture of the half eaten sandwich, but you probably dont want to see that.
+{% endsidefigure %}

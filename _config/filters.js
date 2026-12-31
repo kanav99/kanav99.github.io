@@ -86,4 +86,12 @@ export default function(eleventyConfig) {
 	eleventyConfig.addFilter("sortAlphabetically", strings =>
 		(strings || []).sort((b, a) => b.localeCompare(a))
 	);
+
+	eleventyConfig.addFilter("draftsFirst", (posts) => {
+		const list = posts || [];
+		return [
+			...list.filter((post) => post.data?.draft),
+			...list.filter((post) => !post.data?.draft),
+		];
+	});
 };

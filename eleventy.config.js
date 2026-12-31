@@ -144,6 +144,25 @@ export default async function(eleventyConfig) {
 		return `\n\n<blockquote class="quote">\n\n${content}\n\n</blockquote>\n\n`;
 	});
 
+	const renderFigure = (content, src, alt = "", extraClass = "") => {
+		const caption = content.trim();
+		const escapedSrc = String(src).replace(/"/g, "&quot;");
+		const escapedAlt = String(alt).replace(/"/g, "&quot;");
+		if (!caption) {
+			return `\n\n<figure class="blog-figure">\n<img src="${escapedSrc}" alt="${escapedAlt}">\n</figure>\n\n`;
+		}
+		const classes = ["blog-figure", "blog-figure--captioned", extraClass].filter(Boolean).join(" ");
+		return `\n\n<figure class="${classes}">\n<img src="${escapedSrc}" alt="${escapedAlt}">\n<figcaption>\n\n${caption}\n\n</figcaption>\n</figure>\n\n`;
+	};
+
+	eleventyConfig.addPairedShortcode("figure", (content, src, alt = "") => {
+		return renderFigure(content, src, alt);
+	});
+
+	eleventyConfig.addPairedShortcode("sidefigure", (content, src, alt = "") => {
+		return renderFigure(content, src, alt, "blog-figure--side");
+	});
+
 	eleventyConfig.addCollection("securityProofs", (collectionApi) => {
 		return collectionApi
 			.getFilteredByTag("posts")

@@ -15,10 +15,9 @@ What might kids take away from this? That it’s okay for men to doubt their wiv
 
 _Vimukta_, or _The Liberation of Sita_, by Volga, revisits these events from a feminist perspective. It adds imagined conversations and, more importantly, gives us a sense of the characters’ hesitation, confusion, and pain.
 
-<figure style="width: 400px; max-width: 100%; margin: 1.5rem auto; text-align: center;">
-  <img src="book.jpeg" alt="Chobani Barista Edition" style="display: block; width: 100%; height: auto;">
-  <figcaption style="margin-top: 0.5rem; font-size: 0.875em; font-style: italic;">I have been learning Marathi and my over-confident ass thought it would be great to read my next book in Marathi. I could not read a single page. Ended up reading the english version on kindle.</figcaption>
-</figure>
+{% sidefigure "book.jpeg", "Chobani Barista Edition" %}
+I have been learning Marathi and my over-confident ass thought it would be great to read my next book in Marathi. I could not read a single page. Ended up reading the english version on kindle.
+{% endsidefigure %}
 
 The book tells four stories from Sita’s perspective and a final one from Ram’s. In each of the first four, Sita meets a woman who has suffered an injustice. Each woman’s story shapes Sita’s journey to liberation.
 

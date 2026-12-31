@@ -62,10 +62,9 @@ In short, given $xG$, it is hard to recover $x$.
 
 Notice that all these assumptions have the same essence of some hardness related to when we put some value in the exponent. Are these assumptions equivalent?
 
-<figure style="width: 400px; max-width: 100%; margin: 1.5rem auto; text-align: center;">
-  <img src="floater.jpeg" alt="chamomile" style="display: block; width: 100%; height: auto;">
-  <figcaption style="margin-top: 0.5rem; font-size: 0.875em; font-style: italic;">Gosh I hate teabags that float.</figcaption>
-</figure>
+{% figure "floater.jpeg", "chamomile" %}
+Gosh I hate teabags that float.
+{% endfigure %}
 
 ## What relations do we already know 
 

@@ -7,10 +7,9 @@ draft: false
 
 I learned a cute little fact today about guitar that makes me feel bubbly in my stomach. Will you find it cool? Actually its three facts that altogether ooze coolness.
 
-<figure style="width: 400px; max-width: 100%; margin: 1.5rem auto; text-align: center;">
-  <img src="bigbertha.jpeg" alt="Big Bertha book" style="display: block; width: 100%; height: auto;">
-  <figcaption style="margin-top: 0.5rem; font-size: 0.875em; font-style: italic;">Holy bejesus what a chonker of a book</figcaption>
-</figure>
+{% figure "bigbertha.jpeg", "Big Bertha book" %}
+Holy bejesus what a chonker of a book
+{% endfigure %}
 
 {% assumption %}
 **Fact 1.** Our brain percieves a sound of frequency $2f$ similar to a sound of frequency $f$.
