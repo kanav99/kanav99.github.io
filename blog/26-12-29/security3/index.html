@@ -30,6 +30,7 @@
 	--text-color-link: #082840;
 	--text-color-link-active: #082840; /* #5f2b48 */
 	--text-color-link-visited: #082840; /* #17050F */
+	--color-draft: #c62828;
 
 	--syntax-tab-size: 2;
 }
@@ -44,6 +45,7 @@
 		--text-color-link: #1493fb;
 		--text-color-link-active: #1493fb; /* #6969f7 */
 		--text-color-link-visited: #1493fb; /* #a6a6f8 */
+		--color-draft: #ff6b6b;
 
 		--background-color: #15202b;
 	}
@@ -145,6 +147,9 @@ a[href]:active {
 main,
 footer {
 	padding: 1rem;
+}
+main {
+	counter-reset: figure;
 }
 main :first-child {
 	margin-top: 0;
@@ -298,6 +303,21 @@ header {
 .postlist-item-active .postlist-link {
 	font-weight: bold;
 }
+.postlist-item-draft,
+.postlist-item-draft:before,
+.postlist-item-draft .postlist-date,
+.postlist-item-draft a[href],
+.postlist-item-draft a[href]:visited,
+.postlist-item-draft a[href]:hover,
+.postlist-item-draft a[href]:active,
+.series-item-draft,
+.series-item-draft .series-date,
+.series-item-draft a[href],
+.series-item-draft a[href]:visited,
+.series-item-draft a[href]:hover,
+.series-item-draft a[href]:active {
+	color: var(--color-draft);
+}
 
 /* Tags */
 .post-tag {
@@ -363,6 +383,62 @@ img[alt=meimg] {
 .series-description {
 	font-size: 0.875em;
 	font-style: italic;
+}
+
+/* Figures */
+.blog-figure {
+	max-width: 400px;
+	margin: 1.5rem auto;
+}
+.blog-figure picture,
+.blog-figure img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.blog-figure--captioned {
+	counter-increment: figure;
+}
+.blog-figure figcaption {
+	margin-top: 0.5rem;
+	font-size: 0.875em;
+	font-style: italic;
+	line-height: 1.5;
+	text-align: center;
+}
+.blog-figure figcaption > :first-child {
+	margin-block-start: 0;
+}
+.blog-figure figcaption > :first-child::before {
+	content: "Figure " counter(figure) ": ";
+	font-weight: 700;
+	font-style: normal;
+}
+.blog-figure figcaption > :last-child {
+	margin-block-end: 0;
+}
+.blog-figure--side {
+	max-width: 100%;
+	margin: 1.5rem 0;
+	display: grid;
+	grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+	gap: 1.25rem;
+	align-items: center;
+}
+.blog-figure--side figcaption {
+	margin-top: 0;
+	text-align: left;
+}
+@media (max-width: 40rem) {
+	.blog-figure--side {
+		grid-template-columns: 1fr;
+		max-width: 400px;
+		margin: 1.5rem auto;
+		gap: 0.5rem;
+	}
+	.blog-figure--side figcaption {
+		text-align: center;
+	}
 }
 .message-box {
 	--message-accent: var(--text-color-link);
@@ -665,9 +741,11 @@ D_2 = \bigl(E_A(pk_A, m_1),\ E_B(pk_B, m_1)\bigr).
 <p>Since <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span> was arbitrary, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo><mo>⋅</mo><mi>μ</mi><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">k(\lambda) \cdot \mu(\lambda)</annotation></semantics></math></span> is negligible. Therefore <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span>'s advantage in distinguishing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">X_0</annotation></semantics></math></span> from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">X_k</annotation></semantics></math></span> is negligible, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mn>0</mn></msub><msub><mo>≈</mo><mi>c</mi></msub><msub><mi>X</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">X_0 \approx_c X_k</annotation></semantics></math></span>.</p>
 </div>
 <p><em>Remark.</em> Why does Lemma 3.1 ask for a single bound <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mu(\lambda)</annotation></semantics></math></span> across all hops rather than a separate negligible bound <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mu_i(\lambda)</annotation></semantics></math></span> for each hop? When <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> is constant—or when the hops rely on a constant number of distinct assumptions, as in our example above—we can simply take <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>i</mi></msub><msub><mi>μ</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mu(\lambda) = \max_i \mu_i(\lambda)</annotation></semantics></math></span>, which is still negligible. When <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi mathvariant="normal">poly</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">k = \operatorname{poly}(\lambda)</annotation></semantics></math></span> grows with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span>, however, a maximum over <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">k(\lambda)</annotation></semantics></math></span> arbitrary negligible functions is not guaranteed to stay negligible, so we need a single uniform bound across the hops (for instance, when all hops reduce uniformly to the same underlying assumption). Can you come up with a set of negligible functions that sum up to something not negligible?</p>
-<figure style="width: 400px; max-width: 100%; margin: 1.5rem auto; text-align: center;">
-  <picture><source type="image/avif" srcset="/blog/26-12-29/security3/vc3BKh4BaW-1179.avif 1179w"><source type="image/webp" srcset="/blog/26-12-29/security3/vc3BKh4BaW-1179.webp 1179w"><img loading="lazy" decoding="async" src="/blog/26-12-29/security3/vc3BKh4BaW-1179.jpeg" alt="mistor beast" style="display: block; width: 100%; height: auto;" width="1179" height="807"></picture>
-  <figcaption style="margin-top: 0.5rem; font-size: 0.875em; font-style: italic;">The miserable state of AI-generated research, exploited by capitalists like Mr Beast. But we are better, scoff, for we understand our proofs so much better, thanks to the ever omnipresent hybrid lemma.</figcaption>
+<figure class="blog-figure blog-figure--captioned blog-figure--side">
+<picture><source type="image/avif" srcset="/blog/26-12-29/security3/vc3BKh4BaW-1179.avif 1179w"><source type="image/webp" srcset="/blog/26-12-29/security3/vc3BKh4BaW-1179.webp 1179w"><img loading="lazy" decoding="async" src="/blog/26-12-29/security3/vc3BKh4BaW-1179.jpeg" alt="mistor beast" width="1179" height="807"></picture>
+<figcaption>
+<p>The miserable state of AI-generated research, exploited by capitalists like Mr Beast. But we are better, scoff, for we understand our proofs so much better, thanks to the ever omnipresent hybrid lemma.</p>
+</figcaption>
 </figure>
 <h2 id="hybrid-lemma-in-action">Hybrid Lemma in Action</h2>
 <p>Okay great, we have a lemma. Now what? Let's return to our two-recipient encryption example. We want to prove that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">D_1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">D_2</annotation></semantics></math></span> are computationally indistinguishable. To use the hybrid lemma, we need intermediate distributions—or, in crypto lingo, <strong>hybrid distributions</strong>—connecting <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">D_1</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">D_2</annotation></semantics></math></span>. That brings us to both the beauty and the ugliness of the hybrid lemma: the intermediate distributions can be <em>anything</em> we want, as long as every adjacent pair stays computationally indistinguishable.</p>
@@ -783,9 +861,11 @@ H_2 &amp;= \bigl(E_A(pk_A, m_1),\ E_B(pk_B, m_1)\bigr) = D_2.
 <p>Because <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><msub><mo>≈</mo><mi>c</mi></msub><mi>Y</mi></mrow><annotation encoding="application/x-tex">X \approx_c Y</annotation></semantics></math></span>, the left-hand side is bounded by some negligible function <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mu(\lambda)</annotation></semantics></math></span>. Multiplying by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">k(\lambda)</annotation></semantics></math></span> shows that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span>'s advantage between <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mrow><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">X^{(k)}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Y</mi><mrow><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">Y^{(k)}</annotation></semantics></math></span> is at most <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo><mo>⋅</mo><mi>μ</mi><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">k(\lambda) \cdot \mu(\lambda)</annotation></semantics></math></span>, which is negligible (just as in Lemma 3.1). Thus <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mrow><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></msup><msub><mo>≈</mo><mi>c</mi></msub><msup><mi>Y</mi><mrow><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">X^{(k)} \approx_c Y^{(k)}</annotation></semantics></math></span>.</p>
 </div>
 <p>Notice why efficient sampleability matters: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">D&#x27;</annotation></semantics></math></span> needs to generate the other <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k - 1</annotation></semantics></math></span> samples on its own! (Also, this proof is a nice example of the hybrid argument when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi mathvariant="normal">poly</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">k = \operatorname{poly}(\lambda)</annotation></semantics></math></span> grows with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span>: picking <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> at random gives a single reduction <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">D&#x27;</annotation></semantics></math></span> and avoids having to bound <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">k(\lambda)</annotation></semantics></math></span> separate negligible functions.)</p>
-<figure style="width: 400px; max-width: 100%; margin: 1.5rem auto; text-align: center;">
-  <picture><source type="image/avif" srcset="/blog/26-12-29/security3/3ADIdiNghL-768.avif 768w"><source type="image/webp" srcset="/blog/26-12-29/security3/3ADIdiNghL-768.webp 768w"><img loading="lazy" decoding="async" src="/blog/26-12-29/security3/3ADIdiNghL-768.jpeg" alt="Christmas Tree." style="display: block; width: 100%; height: auto;" width="768" height="1024"></picture>
-  <figcaption style="margin-top: 0.5rem; font-size: 0.875em; font-style: italic;">I stayed in College Park for the winter break this time. It is super quiet and sometimes pretty.</figcaption>
+<figure class="blog-figure blog-figure--captioned">
+<picture><source type="image/avif" srcset="/blog/26-12-29/security3/3ADIdiNghL-768.avif 768w"><source type="image/webp" srcset="/blog/26-12-29/security3/3ADIdiNghL-768.webp 768w"><img loading="lazy" decoding="async" src="/blog/26-12-29/security3/3ADIdiNghL-768.jpeg" alt="Christmas Tree." width="768" height="1024"></picture>
+<figcaption>
+<p>I stayed in College Park for the winter break this time. It is super quiet and sometimes pretty.</p>
+</figcaption>
 </figure>
 <h3 id="3-statistical-indistinguishability-implies-computational-indistinguishability">3. Statistical indistinguishability implies computational indistinguishability</h3>
 <p>Sometimes two distributions are close <em>even to an all-powerful distinguisher</em>, with no hardness assumption needed at all. For two discrete distributions <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span> over a set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span>, their <strong>statistical distance</strong> (or total variation distance) is</p>
@@ -822,7 +902,7 @@ H_2 &amp;= \bigl(E_A(pk_A, m_1),\ E_B(pk_B, m_1)\bigr) = D_2.
 			</heading-anchors>
 		</main>
 
-		<!-- This page `/blog/26-12-29/security3/` was built on 2026-12-29T21:32:33.140Z -->
+		<!-- This page `/blog/26-12-29/security3/` was built on 2026-12-31T16:10:42.242Z -->
 		<script type="module" src="/dist/cC8wS6ZjFU.js"></script>
 	</body>
 </html>

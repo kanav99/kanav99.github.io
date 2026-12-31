@@ -30,6 +30,7 @@
 	--text-color-link: #082840;
 	--text-color-link-active: #082840; /* #5f2b48 */
 	--text-color-link-visited: #082840; /* #17050F */
+	--color-draft: #c62828;
 
 	--syntax-tab-size: 2;
 }
@@ -44,6 +45,7 @@
 		--text-color-link: #1493fb;
 		--text-color-link-active: #1493fb; /* #6969f7 */
 		--text-color-link-visited: #1493fb; /* #a6a6f8 */
+		--color-draft: #ff6b6b;
 
 		--background-color: #15202b;
 	}
@@ -145,6 +147,9 @@ a[href]:active {
 main,
 footer {
 	padding: 1rem;
+}
+main {
+	counter-reset: figure;
 }
 main :first-child {
 	margin-top: 0;
@@ -298,6 +303,21 @@ header {
 .postlist-item-active .postlist-link {
 	font-weight: bold;
 }
+.postlist-item-draft,
+.postlist-item-draft:before,
+.postlist-item-draft .postlist-date,
+.postlist-item-draft a[href],
+.postlist-item-draft a[href]:visited,
+.postlist-item-draft a[href]:hover,
+.postlist-item-draft a[href]:active,
+.series-item-draft,
+.series-item-draft .series-date,
+.series-item-draft a[href],
+.series-item-draft a[href]:visited,
+.series-item-draft a[href]:hover,
+.series-item-draft a[href]:active {
+	color: var(--color-draft);
+}
 
 /* Tags */
 .post-tag {
@@ -363,6 +383,62 @@ img[alt=meimg] {
 .series-description {
 	font-size: 0.875em;
 	font-style: italic;
+}
+
+/* Figures */
+.blog-figure {
+	max-width: 400px;
+	margin: 1.5rem auto;
+}
+.blog-figure picture,
+.blog-figure img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.blog-figure--captioned {
+	counter-increment: figure;
+}
+.blog-figure figcaption {
+	margin-top: 0.5rem;
+	font-size: 0.875em;
+	font-style: italic;
+	line-height: 1.5;
+	text-align: center;
+}
+.blog-figure figcaption > :first-child {
+	margin-block-start: 0;
+}
+.blog-figure figcaption > :first-child::before {
+	content: "Figure " counter(figure) ": ";
+	font-weight: 700;
+	font-style: normal;
+}
+.blog-figure figcaption > :last-child {
+	margin-block-end: 0;
+}
+.blog-figure--side {
+	max-width: 100%;
+	margin: 1.5rem 0;
+	display: grid;
+	grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+	gap: 1.25rem;
+	align-items: center;
+}
+.blog-figure--side figcaption {
+	margin-top: 0;
+	text-align: left;
+}
+@media (max-width: 40rem) {
+	.blog-figure--side {
+		grid-template-columns: 1fr;
+		max-width: 400px;
+		margin: 1.5rem auto;
+		gap: 0.5rem;
+	}
+	.blog-figure--side figcaption {
+		text-align: center;
+	}
 }
 .message-box {
 	--message-accent: var(--text-color-link);
@@ -606,9 +682,11 @@ pre[class*="language-diff-"] {
 <p>I have a blood test tomorrow. Even though I am a big man now (i drink protein shake everyday), I still feel a little bit of terror thinking about needles.</p>
 <p>This fear though, represents my privilege; a privilege that I dont have to deal with needles enough to not fear them. I feel grateful for this fear.</p>
 <!-- This also serves as an irrefutable evidence that I dont do drugs. QED -->
-<figure style="width: 400px; max-width: 100%; margin: 1.5rem auto; text-align: center;">
-  <picture><source type="image/avif" srcset="/blog/26-11-08/cbc-tsh-lft/wBxd7UcC6S-768.avif 768w"><source type="image/webp" srcset="/blog/26-11-08/cbc-tsh-lft/wBxd7UcC6S-768.webp 768w"><img loading="lazy" decoding="async" src="/blog/26-11-08/cbc-tsh-lft/wBxd7UcC6S-768.jpeg" alt="grilled cheese" style="display: block; width: 100%; height: auto;" width="768" height="1024"></picture>
-  <figcaption style="margin-top: 0.5rem; font-size: 0.875em; font-style: italic;">I cooked (if you can call making grilled cheese cooking) after more than a month. It tasted so good that I took one more picture of the half eaten sandwich, but you probably dont want to see that.</figcaption>
+<figure class="blog-figure blog-figure--captioned blog-figure--side">
+<picture><source type="image/avif" srcset="/blog/26-11-08/cbc-tsh-lft/wBxd7UcC6S-768.avif 768w"><source type="image/webp" srcset="/blog/26-11-08/cbc-tsh-lft/wBxd7UcC6S-768.webp 768w"><img loading="lazy" decoding="async" src="/blog/26-11-08/cbc-tsh-lft/wBxd7UcC6S-768.jpeg" alt="grilled cheese" width="768" height="1024"></picture>
+<figcaption>
+<p>I cooked (if you can call making grilled cheese cooking) after more than a month. It tasted so good that I took one more picture of the half eaten sandwich, but you probably dont want to see that.</p>
+</figcaption>
 </figure>
 
 <ul class="links-nextprev"><li class="links-nextprev-prev">← Previous<br> <a href="/blog/26-11-05/chobani/">Chobani Extra Creamy Oatmilk</a></li><li class="links-nextprev-next">Next →<br><a href="/blog/26-11-21/book1/">Book: Vimukta</a></li>
@@ -617,7 +695,7 @@ pre[class*="language-diff-"] {
 			</heading-anchors>
 		</main>
 
-		<!-- This page `/blog/26-11-08/cbc-tsh-lft/` was built on 2026-12-29T21:32:33.139Z -->
+		<!-- This page `/blog/26-11-08/cbc-tsh-lft/` was built on 2026-12-31T16:10:42.241Z -->
 		<script type="module" src="/dist/cC8wS6ZjFU.js"></script>
 	</body>
 </html>

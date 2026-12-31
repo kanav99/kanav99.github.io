@@ -30,6 +30,7 @@
 	--text-color-link: #082840;
 	--text-color-link-active: #082840; /* #5f2b48 */
 	--text-color-link-visited: #082840; /* #17050F */
+	--color-draft: #c62828;
 
 	--syntax-tab-size: 2;
 }
@@ -44,6 +45,7 @@
 		--text-color-link: #1493fb;
 		--text-color-link-active: #1493fb; /* #6969f7 */
 		--text-color-link-visited: #1493fb; /* #a6a6f8 */
+		--color-draft: #ff6b6b;
 
 		--background-color: #15202b;
 	}
@@ -145,6 +147,9 @@ a[href]:active {
 main,
 footer {
 	padding: 1rem;
+}
+main {
+	counter-reset: figure;
 }
 main :first-child {
 	margin-top: 0;
@@ -298,6 +303,21 @@ header {
 .postlist-item-active .postlist-link {
 	font-weight: bold;
 }
+.postlist-item-draft,
+.postlist-item-draft:before,
+.postlist-item-draft .postlist-date,
+.postlist-item-draft a[href],
+.postlist-item-draft a[href]:visited,
+.postlist-item-draft a[href]:hover,
+.postlist-item-draft a[href]:active,
+.series-item-draft,
+.series-item-draft .series-date,
+.series-item-draft a[href],
+.series-item-draft a[href]:visited,
+.series-item-draft a[href]:hover,
+.series-item-draft a[href]:active {
+	color: var(--color-draft);
+}
 
 /* Tags */
 .post-tag {
@@ -363,6 +383,62 @@ img[alt=meimg] {
 .series-description {
 	font-size: 0.875em;
 	font-style: italic;
+}
+
+/* Figures */
+.blog-figure {
+	max-width: 400px;
+	margin: 1.5rem auto;
+}
+.blog-figure picture,
+.blog-figure img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.blog-figure--captioned {
+	counter-increment: figure;
+}
+.blog-figure figcaption {
+	margin-top: 0.5rem;
+	font-size: 0.875em;
+	font-style: italic;
+	line-height: 1.5;
+	text-align: center;
+}
+.blog-figure figcaption > :first-child {
+	margin-block-start: 0;
+}
+.blog-figure figcaption > :first-child::before {
+	content: "Figure " counter(figure) ": ";
+	font-weight: 700;
+	font-style: normal;
+}
+.blog-figure figcaption > :last-child {
+	margin-block-end: 0;
+}
+.blog-figure--side {
+	max-width: 100%;
+	margin: 1.5rem 0;
+	display: grid;
+	grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+	gap: 1.25rem;
+	align-items: center;
+}
+.blog-figure--side figcaption {
+	margin-top: 0;
+	text-align: left;
+}
+@media (max-width: 40rem) {
+	.blog-figure--side {
+		grid-template-columns: 1fr;
+		max-width: 400px;
+		margin: 1.5rem auto;
+		gap: 0.5rem;
+	}
+	.blog-figure--side figcaption {
+		text-align: center;
+	}
 }
 .message-box {
 	--message-accent: var(--text-color-link);
@@ -639,9 +715,11 @@ pre[class*="language-diff-"] {
 </div>
 <p>In short, given <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">xG</annotation></semantics></math></span>, it is hard to recover <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>.</p>
 <p>Notice that all these assumptions have the same essence of some hardness related to when we put some value in the exponent. Are these assumptions equivalent?</p>
-<figure style="width: 400px; max-width: 100%; margin: 1.5rem auto; text-align: center;">
-  <picture><source type="image/avif" srcset="/blog/26-12-12/orlandi/-HSUvz2g35-3024.avif 3024w"><source type="image/webp" srcset="/blog/26-12-12/orlandi/-HSUvz2g35-3024.webp 3024w"><img loading="lazy" decoding="async" src="/blog/26-12-12/orlandi/-HSUvz2g35-3024.jpeg" alt="chamomile" style="display: block; width: 100%; height: auto;" width="3024" height="4032"></picture>
-  <figcaption style="margin-top: 0.5rem; font-size: 0.875em; font-style: italic;">Gosh I hate teabags that float.</figcaption>
+<figure class="blog-figure blog-figure--captioned">
+<picture><source type="image/avif" srcset="/blog/26-12-12/orlandi/-HSUvz2g35-3024.avif 3024w"><source type="image/webp" srcset="/blog/26-12-12/orlandi/-HSUvz2g35-3024.webp 3024w"><img loading="lazy" decoding="async" src="/blog/26-12-12/orlandi/-HSUvz2g35-3024.jpeg" alt="chamomile" width="3024" height="4032"></picture>
+<figcaption>
+<p>Gosh I hate teabags that float.</p>
+</figcaption>
 </figure>
 <h2 id="what-relations-do-we-already-know">What relations do we already know</h2>
 <p>Two relations are trivial: DDH implies CDH and CDH implies DLog. We prove them for completeness.</p>
@@ -750,7 +828,7 @@ xy &amp;= x_0y_0 + p(x_0y_1 + y_0x_1) + p^2x_1y_1 \\
 			</heading-anchors>
 		</main>
 
-		<!-- This page `/blog/26-12-12/orlandi/` was built on 2026-12-29T21:32:33.140Z -->
+		<!-- This page `/blog/26-12-12/orlandi/` was built on 2026-12-31T16:10:42.242Z -->
 		<script type="module" src="/dist/cC8wS6ZjFU.js"></script>
 	</body>
 </html>

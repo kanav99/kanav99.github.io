@@ -30,6 +30,7 @@
 	--text-color-link: #082840;
 	--text-color-link-active: #082840; /* #5f2b48 */
 	--text-color-link-visited: #082840; /* #17050F */
+	--color-draft: #c62828;
 
 	--syntax-tab-size: 2;
 }
@@ -44,6 +45,7 @@
 		--text-color-link: #1493fb;
 		--text-color-link-active: #1493fb; /* #6969f7 */
 		--text-color-link-visited: #1493fb; /* #a6a6f8 */
+		--color-draft: #ff6b6b;
 
 		--background-color: #15202b;
 	}
@@ -145,6 +147,9 @@ a[href]:active {
 main,
 footer {
 	padding: 1rem;
+}
+main {
+	counter-reset: figure;
 }
 main :first-child {
 	margin-top: 0;
@@ -298,6 +303,21 @@ header {
 .postlist-item-active .postlist-link {
 	font-weight: bold;
 }
+.postlist-item-draft,
+.postlist-item-draft:before,
+.postlist-item-draft .postlist-date,
+.postlist-item-draft a[href],
+.postlist-item-draft a[href]:visited,
+.postlist-item-draft a[href]:hover,
+.postlist-item-draft a[href]:active,
+.series-item-draft,
+.series-item-draft .series-date,
+.series-item-draft a[href],
+.series-item-draft a[href]:visited,
+.series-item-draft a[href]:hover,
+.series-item-draft a[href]:active {
+	color: var(--color-draft);
+}
 
 /* Tags */
 .post-tag {
@@ -363,6 +383,62 @@ img[alt=meimg] {
 .series-description {
 	font-size: 0.875em;
 	font-style: italic;
+}
+
+/* Figures */
+.blog-figure {
+	max-width: 400px;
+	margin: 1.5rem auto;
+}
+.blog-figure picture,
+.blog-figure img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.blog-figure--captioned {
+	counter-increment: figure;
+}
+.blog-figure figcaption {
+	margin-top: 0.5rem;
+	font-size: 0.875em;
+	font-style: italic;
+	line-height: 1.5;
+	text-align: center;
+}
+.blog-figure figcaption > :first-child {
+	margin-block-start: 0;
+}
+.blog-figure figcaption > :first-child::before {
+	content: "Figure " counter(figure) ": ";
+	font-weight: 700;
+	font-style: normal;
+}
+.blog-figure figcaption > :last-child {
+	margin-block-end: 0;
+}
+.blog-figure--side {
+	max-width: 100%;
+	margin: 1.5rem 0;
+	display: grid;
+	grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+	gap: 1.25rem;
+	align-items: center;
+}
+.blog-figure--side figcaption {
+	margin-top: 0;
+	text-align: left;
+}
+@media (max-width: 40rem) {
+	.blog-figure--side {
+		grid-template-columns: 1fr;
+		max-width: 400px;
+		margin: 1.5rem auto;
+		gap: 0.5rem;
+	}
+	.blog-figure--side figcaption {
+		text-align: center;
+	}
 }
 .message-box {
 	--message-accent: var(--text-color-link);
@@ -490,7 +566,7 @@ img[alt=meimg] {
 			</heading-anchors>
 		</main>
 
-		<!-- This page `/` was built on 2026-12-29T21:32:33.141Z -->
+		<!-- This page `/` was built on 2026-12-31T16:10:42.242Z -->
 		<script type="module" src="/dist/cC8wS6ZjFU.js"></script>
 	</body>
 </html>
