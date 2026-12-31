@@ -18,12 +18,81 @@ export default async function(eleventyConfig) {
 		}
 	});
 
-	// Eleventy keeps old output files when a previously published post is skipped.
-	// Remove generated blog pages that are absent from the current full build.
+	// Eleventy keeps old output files when a previously published post or asset is removed.
+	// Remove stale files and empty directories from _site while keeping cached images and assets
+	// referenced by the current full build.
 	eleventyConfig.on("eleventy.after", async ({ directories, results, incremental, outputMode }) => {
 		if (incremental || outputMode !== "fs") return;
-		const written = new Set(results.map(({ outputPath }) => path.resolve(outputPath)));
-		async function removeStalePages(directory) {
+
+		const outputDir = path.resolve(directories.output);
+		const keep = new Set(results.map(({ outputPath }) => path.resolve(outputPath)));
+
+		// Keep passthrough-copied files.
+		keep.add(path.join(outputDir, "images", "feed-photo.jpeg"));
+		keep.add(path.join(outputDir, "feed", "pretty-atom-feed.xsl"));
+		async function collectPassthrough(srcDir, destDir) {
+			let entries;
+			try {
+				entries = await fs.readdir(srcDir, { withFileTypes: true });
+			} catch (error) {
+				if (error.code === "ENOENT") return;
+				throw error;
+			}
+			for (const entry of entries) {
+				const srcPath = path.join(srcDir, entry.name);
+				const destPath = path.join(destDir, entry.name);
+				if (entry.isDirectory()) {
+					await collectPassthrough(srcPath, destPath);
+				} else {
+					keep.add(path.resolve(destPath));
+				}
+			}
+		}
+		await collectPassthrough(path.resolve("public"), outputDir);
+
+		// Keep local images and bundled assets referenced in the built pages.
+		const argPrefix = process.argv.find((arg) => arg.startsWith("--pathprefix="))?.slice("--pathprefix=".length);
+		const rawPrefix = argPrefix || eleventyConfig.pathPrefix || "/";
+		const cleanPrefix = rawPrefix.replace(/^\/+|\/+$/g, "");
+		const prefixWithSlash = cleanPrefix ? `/${cleanPrefix}/` : "/";
+
+		const addReferencedUrl = (rawUrl) => {
+			const url = rawUrl.trim().split(/[?#]/)[0];
+			if (!url || /^(?:https?:|mailto:|data:|#)/i.test(url)) return;
+			let rel = url;
+			if (prefixWithSlash !== "/" && rel.startsWith(prefixWithSlash)) {
+				rel = rel.slice(prefixWithSlash.length);
+			} else if (rel.startsWith("/")) {
+				rel = rel.slice(1);
+			} else {
+				return;
+			}
+			try {
+				rel = decodeURIComponent(rel);
+			} catch { /* Keep raw path if decoding fails. */ }
+			if (rel) {
+				keep.add(path.resolve(outputDir, rel));
+			}
+		};
+
+		const attrRegex = /\b(?:src|href|srcset)=["']([^"']+)["']/gi;
+		for (const { content } of results) {
+			if (typeof content !== "string") continue;
+			for (const match of content.matchAll(attrRegex)) {
+				const full = match[0].toLowerCase();
+				const value = match[1];
+				if (full.startsWith("srcset=")) {
+					for (const part of value.split(",")) {
+						const candidate = part.trim().split(/\s+/)[0];
+						if (candidate) addReferencedUrl(candidate);
+					}
+				} else {
+					addReferencedUrl(value);
+				}
+			}
+		}
+
+		async function removeStale(directory) {
 			let entries;
 			try {
 				entries = await fs.readdir(directory, { withFileTypes: true });
@@ -34,16 +103,17 @@ export default async function(eleventyConfig) {
 			for (const entry of entries) {
 				const filename = path.join(directory, entry.name);
 				if (entry.isDirectory()) {
-					await removeStalePages(filename);
-				} else if (entry.name.endsWith(".html") && !written.has(path.resolve(filename))) {
-					const html = await fs.readFile(filename, "utf8");
-					if (html.includes("<!-- This page `") && html.includes("` was built on ")) {
-						await fs.unlink(filename);
+					await removeStale(filename);
+					const remaining = await fs.readdir(filename);
+					if (remaining.length === 0) {
+						await fs.rmdir(filename);
 					}
+				} else if (!keep.has(path.resolve(filename))) {
+					await fs.unlink(filename);
 				}
 			}
 		}
-		await removeStalePages(path.join(directories.output, "blog"));
+		await removeStale(outputDir);
 	});
 
 	// Drafts, see also _data/eleventyDataSchema.js
