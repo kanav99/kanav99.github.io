@@ -55,6 +55,9 @@ body {
 	color: var(--text-color);
 	background-color: var(--background-color);
 }
+math {
+	font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+}
 html {
 	overflow-y: scroll;
 }
