@@ -2,6 +2,7 @@
 title: "Book: Vimukta"
 description:
 date: 2026-11-21
+tags: [books]
 published: true
 ---
 

@@ -3,6 +3,7 @@ title: "Security Proofs #3: Hybrid Argument (and some misc cool facts)"
 description: Understanding the ever important hybrid lemma, followed by some other useful lemmas for working with distributions.
 date: 2026-12-29
 draft: false
+tags: [security-proofs, crypto]
 series: security-proofs
 ---
 

@@ -2,6 +2,7 @@
 title: "CDH and DLog are no longer straight-up homies"
 description:
 date: 2026-12-12
+tags: [crypto]
 draft: false
 ---
 

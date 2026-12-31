@@ -3,6 +3,7 @@ title: "Security Proofs #2: Security Games and ElGamal"
 description: A first look at security games and a proof of ElGamal encryption under the decisional Diffie–Hellman assumption.
 date: 2026-11-22
 draft: false
+tags: [security-proofs, crypto]
 series: security-proofs
 ---
 
