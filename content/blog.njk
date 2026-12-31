@@ -1,10 +1,40 @@
 ---js
-const eleventyNavigation = {
-	key: "Blog",
-	order: 2
+const pagination = {
+	data: "collections.posts",
+	size: 10,
+	alias: "postslist",
+	before: function(paginationData) {
+		const reversed = [...paginationData].reverse();
+		return [
+			...reversed.filter((post) => post.data?.draft),
+			...reversed.filter((post) => !post.data?.draft),
+		];
+	}
+};
+
+const eleventyComputed = {
+	permalink: (data) =>
+		data.pagination.pageNumber === 0
+			? "/blog/"
+			: `/blog/page/${data.pagination.pageNumber + 1}/`,
+	eleventyNavigation: (data) =>
+		data.pagination.pageNumber === 0
+			? { key: "Blog", order: 2 }
+			: undefined,
 };
 ---
 <h1>Blogs</h1>
 
-{% set postslist = collections.posts %}
+{% set postslistAlreadyOrdered = true %}
+{% set postslistCounter = collections.posts.length - (pagination.pageNumber * pagination.size) %}
 {% include "postslist.njk" %}
+
+{%- if pagination.pages.length > 1 %}
+<nav class="pagination" aria-label="Blog pagination">
+	<ul class="links-nextprev">
+		<li class="links-nextprev-prev">{% if pagination.href.previous %}<a href="{{ pagination.href.previous }}">← Newer posts</a>{% endif %}</li>
+		<li class="pagination-status">Page {{ pagination.pageNumber + 1 }} of {{ pagination.pages.length }}</li>
+		<li class="links-nextprev-next">{% if pagination.href.next %}<a href="{{ pagination.href.next }}">Older posts →</a>{% endif %}</li>
+	</ul>
+</nav>
+{%- endif %}

@@ -177,6 +177,11 @@ header {
 .links-nextprev-next {
 	text-align: right;
 }
+.pagination-status {
+	text-align: center;
+	font-size: 0.875em;
+	color: var(--color-gray-90);
+}
 
 table {
 	margin: 1em 0;
