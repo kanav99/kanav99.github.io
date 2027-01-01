@@ -23,5 +23,3 @@ But that didn't seem to happen in S3. Billy instead got infected by the demon go
 But there is one thing: when Will got infected by the demon, he was unable to talk back to El when she saw him. The only person who talked back to El, before Billy, was her mom, who was also a MKUltra lab rat.
 
 So maybe Max did punch MKUltra into Billy?
-
-Also Robin is so stupidly cute. UPDATE: turns out she is daughter of Uma Thurman. Of course, it makes sense now.
