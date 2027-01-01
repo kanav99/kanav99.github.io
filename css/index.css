@@ -318,8 +318,7 @@ header {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	text-transform: capitalize;
-	font-style: italic;
+	font-family: var(--font-family-monospace);
 }
 .postlist-item > .post-tag {
 	align-self: center;
